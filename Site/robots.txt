@@ -1,0 +1,6 @@
+# robots.txt — balance.ia.br
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://balance.ia.br/sitemap.xml

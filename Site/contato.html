@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contato | Balance by Linedata</title>
+<meta name="description" content="Entre em contato com a equipe Balance by Linedata. Agende uma demonstração da camada corporativa de decisão para saneamento.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="logo_clean.png">
+<link rel="apple-touch-icon" href="logo_clean.png">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://balance.ia.br/contato.html">
+<meta property="og:title" content="Contato | Balance by Linedata">
+<meta property="og:description" content="Agende uma demonstração da camada corporativa de decisão para saneamento.">
+<meta property="og:image" content="https://balance.ia.br/logo_clean.png">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Balance by Linedata">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contato | Balance by Linedata">
+<meta name="twitter:description" content="Agende uma demonstração da camada corporativa de decisão para saneamento.">
+<meta name="twitter:image" content="https://balance.ia.br/logo_clean.png">
+
+<!-- Robots / Canonical -->
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://balance.ia.br/contato.html">
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2NHPHX3MXJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2NHPHX3MXJ');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy-deep: #060d1a;
+  --navy: #0b1a2e;
+  --navy-mid: #0f2240;
+  --navy-light: #163058;
+  --blue-accent: #2196F3;
+  --blue-bright: #42a5f5;
+  --blue-glow: #1e88e5;
+  --blue-pale: #90caf9;
+  --white: #f0f4f8;
+  --white-soft: #c8d6e5;
+  --white-muted: #8b9bb5;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+}
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--navy-deep);
+  color: var(--white);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(33,150,243,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(33,150,243,0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+
+/* ─── Nav ─── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  z-index: 1000;
+  padding: 0 clamp(20px, 4vw, 60px);
+  background: rgba(6,13,26,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(33,150,243,0.1);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.nav-logo { height: 32px; opacity: 0.95; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--white-soft);
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.nav-back svg { transition: transform 0.3s; }
+.nav-back:hover svg { transform: translateX(-3px); }
+
+/* ─── Main Content ─── */
+.contact-page {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 120px clamp(20px, 4vw, 60px) 80px;
+  position: relative;
+  z-index: 1;
+}
+.contact-wrapper {
+  max-width: 1100px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(40px, 6vw, 80px);
+  align-items: start;
+}
+
+/* ─── Left Column ─── */
+.contact-info {
+  padding-top: 20px;
+}
+.contact-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue-accent);
+  margin-bottom: 16px;
+}
+.contact-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  line-height: 1.2;
+  color: var(--white);
+  margin-bottom: 20px;
+  font-weight: 400;
+}
+.contact-desc {
+  font-size: 0.95rem;
+  color: var(--white-muted);
+  line-height: 1.7;
+  margin-bottom: 48px;
+  font-weight: 300;
+  max-width: 420px;
+}
+.contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.contact-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.contact-item-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: rgba(33,150,243,0.08);
+  border: 1px solid rgba(33,150,243,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--blue-accent);
+}
+.contact-item-text h4 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+.contact-item-text p {
+  font-size: 0.85rem;
+  color: var(--white-muted);
+  font-weight: 300;
+}
+.contact-item-text a {
+  color: var(--blue-pale);
+  transition: color 0.3s;
+}
+.contact-item-text a:hover { color: var(--white); }
+
+/* ─── Form ─── */
+.contact-form-card {
+  background: rgba(15,34,64,0.35);
+  border: 1px solid rgba(33,150,243,0.1);
+  border-radius: 16px;
+  padding: clamp(32px, 4vw, 48px);
+}
+.form-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 28px;
+}
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 0;
+}
+.form-group.full {
+  grid-column: 1 / -1;
+  margin-bottom: 0;
+}
+.form-group-single {
+  margin-bottom: 16px;
+}
+.form-group label, .form-group-single label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--white-soft);
+  letter-spacing: 0.02em;
+}
+.form-group input,
+.form-group select,
+.form-group textarea,
+.form-group-single input,
+.form-group-single select,
+.form-group-single textarea {
+  background: rgba(6,13,26,0.6);
+  border: 1px solid rgba(33,150,243,0.12);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--white);
+  transition: border-color 0.3s, box-shadow 0.3s;
+  outline: none;
+  width: 100%;
+}
+.form-group input::placeholder,
+.form-group textarea::placeholder,
+.form-group-single input::placeholder,
+.form-group-single textarea::placeholder {
+  color: var(--white-muted);
+  opacity: 0.5;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus,
+.form-group-single input:focus,
+.form-group-single select:focus,
+.form-group-single textarea:focus {
+  border-color: rgba(33,150,243,0.4);
+  box-shadow: 0 0 0 3px rgba(33,150,243,0.08);
+}
+.form-group select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%238b9bb5' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  padding-right: 40px;
+}
+.form-group select option {
+  background: var(--navy);
+  color: var(--white);
+}
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+.form-consent {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 24px 0;
+}
+.form-consent input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--blue-accent);
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.form-consent label {
+  font-size: 0.78rem;
+  color: var(--white-muted);
+  line-height: 1.5;
+  font-weight: 300;
+  cursor: pointer;
+}
+.form-consent a {
+  color: var(--blue-pale);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.btn-submit {
+  width: 100%;
+  padding: 14px 32px;
+  background: var(--blue-accent);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 0.01em;
+}
+.btn-submit:hover {
+  background: var(--blue-glow);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(33,150,243,0.25);
+}
+.btn-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ─── Footer ─── */
+.footer {
+  background: #030810;
+  border-top: 1px solid rgba(33,150,243,0.06);
+  padding: 32px 0;
+  position: relative;
+  z-index: 1;
+}
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 60px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-inner p {
+  font-size: 0.78rem;
+  color: var(--white-muted);
+  font-weight: 300;
+}
+.footer-legal {
+  display: flex;
+  gap: 24px;
+}
+.footer-legal a {
+  font-size: 0.78rem;
+  color: var(--white-muted);
+  transition: color 0.3s;
+  font-weight: 300;
+}
+.footer-legal a:hover { color: var(--white-soft); }
+
+/* ─── Success State ─── */
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 48px 32px;
+}
+.form-success.show { display: block; }
+.form-success svg { margin: 0 auto 20px; }
+.form-success h3 {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--white);
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+.form-success p {
+  font-size: 0.9rem;
+  color: var(--white-muted);
+  font-weight: 300;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 800px) {
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  .form-row { grid-template-columns: 1fr; }
+  /* Mantém o botão "Voltar ao site" visível no mobile, mas compacto */
+  .nav-links { gap: 0; }
+  .nav-links a.nav-back { font-size: 0.78rem; padding: 6px 10px; }
+  .nav-links a.nav-back svg { width: 14px; height: 14px; }
+  /* Esconde o texto, deixa só o ícone se a tela for muito estreita */
+}
+@media (max-width: 480px) {
+  .nav-back-text { display: none; }
+}
+
+.lang-switcher{display:flex;gap:2px;margin-left:16px;background:rgba(255,255,255,0.04);border-radius:6px;padding:2px;border:1px solid rgba(255,255,255,0.06);}
+.lang-btn{background:none;border:none;color:var(--white-muted);font-family:var(--font-body);font-size:0.72rem;font-weight:600;letter-spacing:0.06em;padding:4px 10px;border-radius:4px;cursor:pointer;transition:all 0.25s;}
+.lang-btn:hover{color:var(--white-soft);}
+.lang-btn.active{background:rgba(33,150,243,0.15);color:var(--blue-pale);}
+@media(max-width:800px){.lang-switcher{position:fixed;top:22px;right:20px;z-index:1001;}}
+</style>
+</head>
+<body>
+
+<!-- ─── Nav ─── -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html"><img src="logo_clean.png" alt="Balance by Linedata" class="nav-logo" width="120" height="32"></a>
+    <div class="lang-switcher"><button class="lang-btn active" data-lang="pt">PT</button><button class="lang-btn" data-lang="en">EN</button><button class="lang-btn" data-lang="es">ES</button></div>
+    <div class="nav-links">
+      <a href="index.html" class="nav-back">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="nav-back-text" data-i18n="ct_back">Voltar ao site</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- ─── Contact Content ─── -->
+<main class="contact-page">
+  <div class="contact-wrapper">
+    <!-- Left Info -->
+    <div class="contact-info">
+      <span class="contact-label" data-i18n="ct_label">Contato</span>
+      <h1 class="contact-title" data-i18n="ct_title">Vamos conversar sobre decisão integrada</h1>
+      <p class="contact-desc" data-i18n="ct_desc">
+        Agende uma demonstração personalizada ou tire suas dúvidas sobre como o Balance pode transformar a gestão de perdas na sua companhia.
+      </p>
+      <div class="contact-details">
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 6.5l6 4 6-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><rect x="2" y="4" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <h4 data-i18n="ct_email_h">E-mail</h4>
+            <p><a href="mailto:contato@linedata.com.br">contato@linedata.com.br</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="currentColor" stroke-width="1.3"/><path d="M9 5v4l3 2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          </div>
+          <div class="contact-item-text">
+            <h4 data-i18n="ct_hours_h">Horário</h4>
+            <p data-i18n="ct_hours_p">Seg–Sex, 9h–18h (BRT)</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon">
+            <!-- Ícone de compartilhar/redes -->
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+            </svg>
+          </div>
+          <div class="contact-item-text">
+            <h4 data-i18n="ct_social_h">Redes</h4>
+            <p>
+              <a href="https://www.instagram.com/balance.saneamento/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;flex-shrink:0;">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                  <circle cx="12" cy="12" r="4.5"/>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                </svg>
+                @balance.saneamento
+              </a>
+            </p>
+            <p>
+              <a href="https://www.linkedin.com/company/balance-ia/" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="opacity:0.7;flex-shrink:0;">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                  <rect x="2" y="9" width="4" height="12"/>
+                  <circle cx="4" cy="4" r="2"/>
+                </svg>
+                balance.ia
+              </a>
+            </p>
+            <p>
+              <a href="https://www.linedata.com.br" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:6px;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;flex-shrink:0;">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="2" y1="12" x2="22" y2="12"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+                linedata.com.br
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Form -->
+    <div class="contact-form-card">
+      <div id="formContent">
+        <h2 class="form-title" data-i18n="ct_form_title">Solicite uma demonstração</h2>
+        <form id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+          <!-- Web3Forms: substitua a access_key abaixo pela sua chave gerada em https://web3forms.com -->
+          <input type="hidden" name="access_key" value="926a3a48-b4f9-497a-a31e-7c363646e428">
+          <input type="hidden" name="subject" value="Nova solicitação - Balance by Linedata">
+          <input type="hidden" name="from_name" value="Site Balance">
+          <input type="hidden" name="redirect" value="false">
+          <!-- Honeypot anti-spam (não remover, deve ficar oculto) -->
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name" data-i18n="ct_f_name">Nome completo *</label>
+              <input type="text" id="name" name="name" placeholder="Seu nome" required>
+            </div>
+            <div class="form-group">
+              <label for="email" data-i18n="ct_f_email">E-mail corporativo *</label>
+              <input type="email" id="email" name="email" placeholder="nome@empresa.com.br" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="company" data-i18n="ct_f_company">Empresa *</label>
+              <input type="text" id="company" name="company" placeholder="Nome da empresa" required>
+            </div>
+            <div class="form-group">
+              <label for="role" data-i18n="ct_f_role">Cargo</label>
+              <input type="text" id="role" name="role" placeholder="Seu cargo">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone" data-i18n="ct_f_phone">Telefone</label>
+              <input type="tel" id="phone" name="phone" placeholder="(11) 99999-9999">
+            </div>
+            <div class="form-group">
+              <label for="interest" data-i18n="ct_f_interest">Interesse principal</label>
+              <select id="interest" name="interest">
+                <option value="" disabled selected>Selecione</option>
+                <option value="demo">Agendar demonstração</option>
+                <option value="perdas">Gestão de Perdas</option>
+                <option value="comercial">Eficiência Comercial</option>
+                <option value="operacional">Inteligência Operacional</option>
+                <option value="geral">Informações gerais</option>
+                <option value="parceria">Parceria</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group full">
+              <label for="message" data-i18n="ct_f_message">Mensagem</label>
+              <textarea id="message" name="message" placeholder="Conte-nos sobre sua necessidade ou dúvida..."></textarea>
+            </div>
+          </div>
+          <div class="form-consent">
+            <input type="checkbox" id="consent" name="consent" required>
+            <label for="consent" data-i18n-consent>
+              Concordo com a <a href="politica-privacidade.html" target="_blank">Política de Privacidade</a> e autorizo o tratamento dos meus dados pessoais conforme a <a href="lgpd.html" target="_blank">LGPD</a> (Lei nº 13.709/2018) para a finalidade de contato comercial.
+            </label>
+          </div>
+          <button type="submit" class="btn-submit" id="submitBtn" data-i18n="ct_f_submit">Enviar solicitação</button>
+        </form>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <svg width="56" height="56" viewBox="0 0 56 56" fill="none">
+          <circle cx="28" cy="28" r="27" stroke="#4caf50" stroke-width="2"/>
+          <path d="M18 28l7 7 13-13" stroke="#4caf50" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <h3 data-i18n="ct_success_h">Mensagem enviada!</h3>
+        <p data-i18n="ct_success_p">Obrigado pelo seu interesse. Nossa equipe entrará em contato em até 24 horas.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ─── Footer ─── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <p>&copy; 2026 Balance | Linedata. Todos os direitos reservados.</p>
+    <div class="footer-legal">
+      <a href="politica-privacidade.html">Política de Privacidade</a>
+      <a href="lgpd.html">LGPD</a>
+      <a href="termos-uso.html" data-i18n="ft_termos">Termos de Uso</a>
+      <a href="politica-cookies.html" data-i18n="ft_cookies">Política de Cookies</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const form = document.getElementById('contactForm');
+const submitBtn = document.getElementById('submitBtn');
+const formContent = document.getElementById('formContent');
+const formSuccess = document.getElementById('formSuccess');
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  // Validação básica
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const company = document.getElementById('company').value.trim();
+  const consent = document.getElementById('consent').checked;
+
+  if (!name || !email || !company || !consent) {
+    form.querySelectorAll('[required]').forEach(field => {
+      if (field.type === 'checkbox' && !field.checked) {
+        field.style.outline = '2px solid #ef5350';
+      } else if (!field.value.trim()) {
+        field.style.borderColor = '#ef5350';
+      }
+    });
+    return;
+  }
+
+  // Estado de envio
+  const originalText = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Enviando...';
+
+  try {
+    const formData = new FormData(form);
+    const response = await fetch(form.action, {
+      method: 'POST',
+      body: formData,
+      headers: { 'Accept': 'application/json' }
+    });
+
+    const data = await response.json();
+
+    if (response.ok && data.success) {
+      formContent.style.display = 'none';
+      formSuccess.classList.add('show');
+    } else {
+      // Falha na API (chave inválida, limite, etc)
+      console.error('Web3Forms erro:', data);
+      alert('Não foi possível enviar agora. Por favor, escreva diretamente para contato@linedata.com.br');
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  } catch (err) {
+    // Falha de rede
+    console.error('Erro de rede:', err);
+    alert('Erro de conexão. Verifique sua internet ou escreva para contato@linedata.com.br');
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+  }
+});
+
+// Limpa estilo de erro ao focar no campo
+form.querySelectorAll('input, select, textarea').forEach(field => {
+  field.addEventListener('focus', () => {
+    field.style.borderColor = '';
+    field.style.outline = '';
+  });
+});
+
+// Pré-seleciona o select de interesse via query string (ex: ?interesse=demo)
+(function() {
+  const params = new URLSearchParams(window.location.search);
+  const interesse = params.get('interesse');
+  if (interesse) {
+    const select = document.getElementById('interest');
+    if (select && [...select.options].some(o => o.value === interesse)) {
+      select.value = interesse;
+    }
+  }
+})();
+</script>
+<script>
+var T={ct_back:{pt:'Voltar ao site',en:'Back to site',es:'Volver al sitio'},ct_label:{pt:'Contato',en:'Contact',es:'Contacto'},ct_title:{pt:'Vamos conversar sobre decisão integrada',en:"Let's talk about integrated decisions",es:'Hablemos sobre decisión integrada'},ct_desc:{pt:'Agende uma demonstração personalizada ou tire suas dúvidas sobre como o Balance pode transformar a gestão de perdas na sua companhia.',en:'Schedule a personalized demo or ask about how Balance can transform loss management in your company.',es:'Agende una demostración personalizada o resuelva sus dudas sobre cómo Balance puede transformar la gestión de pérdidas en su compañía.'},ct_email_h:{pt:'E-mail',en:'Email',es:'Correo'},ct_hours_h:{pt:'Horário',en:'Hours',es:'Horario'},ct_hours_p:{pt:'Seg\u2013Sex, 9h\u201318h (BRT)',en:'Mon\u2013Fri, 9AM\u20136PM (BRT)',es:'Lun\u2013Vie, 9h\u201318h (BRT)'},ct_social_h:{pt:'Redes',en:'Social',es:'Redes'},ct_form_title:{pt:'Solicite uma demonstração',en:'Request a demo',es:'Solicite una demostración'},ct_f_name:{pt:'Nome completo *',en:'Full name *',es:'Nombre completo *'},ct_f_email:{pt:'E-mail corporativo *',en:'Corporate email *',es:'Correo corporativo *'},ct_f_company:{pt:'Empresa *',en:'Company *',es:'Empresa *'},ct_f_role:{pt:'Cargo',en:'Role',es:'Cargo'},ct_f_phone:{pt:'Telefone',en:'Phone',es:'Teléfono'},ct_f_interest:{pt:'Interesse principal',en:'Main interest',es:'Interés principal'},ct_f_message:{pt:'Mensagem',en:'Message',es:'Mensaje'},ct_f_submit:{pt:'Enviar solicitação',en:'Send request',es:'Enviar solicitud'},ct_success_h:{pt:'Mensagem enviada!',en:'Message sent!',es:'\u00a1Mensaje enviado!'},ct_success_p:{pt:'Obrigado pelo seu interesse. Nossa equipe entrará em contato em até 24 horas.',en:'Thank you. Our team will contact you within 24 hours.',es:'Gracias. Nuestro equipo se pondrá en contacto en hasta 24 horas.'},ft_priv:{pt:'Política de Privacidade',en:'Privacy Policy',es:'Política de Privacidad'},ft_termos:{pt:'Termos de Uso',en:'Terms of Use',es:'Términos de Uso'},ft_cookies:{pt:'Política de Cookies',en:'Cookie Policy',es:'Política de Cookies'}};
+
+// Tratamento especial do label de consentimento (preserva os links <a>)
+var T_CONSENT = {
+  pt: 'Concordo com a <a href="politica-privacidade.html" target="_blank">Política de Privacidade</a> e autorizo o tratamento dos meus dados pessoais conforme a <a href="lgpd.html" target="_blank">LGPD</a> (Lei nº 13.709/2018) para a finalidade de contato comercial.',
+  en: 'I agree with the <a href="politica-privacidade.html" target="_blank">Privacy Policy</a> and authorize the processing of my personal data in accordance with the <a href="lgpd.html" target="_blank">LGPD</a> (Brazilian Law 13.709/2018) for commercial contact purposes.',
+  es: 'Acepto la <a href="politica-privacidade.html" target="_blank">Política de Privacidad</a> y autorizo el tratamiento de mis datos personales conforme a la <a href="lgpd.html" target="_blank">LGPD</a> (Ley nº 13.709/2018) con fines de contacto comercial.'
+};
+
+var currentLang='pt';
+try{currentLang=localStorage.getItem('balance_lang')||'pt';}catch(e){}
+
+function setLang(l){
+  currentLang=l;
+  try{localStorage.setItem('balance_lang',l);}catch(e){}
+  // Atualiza atributo lang do <html> para acessibilidade e SEO
+  document.documentElement.lang = l==='pt' ? 'pt-BR' : l;
+  // Atualiza textos via data-i18n
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k=el.getAttribute('data-i18n');
+    if(T[k]&&T[k][l]) el.innerHTML=T[k][l];
+  });
+  // Tratamento especial do label de consentimento (preserva HTML interno)
+  var consentLabel = document.querySelector('[data-i18n-consent]');
+  if(consentLabel && T_CONSENT[l]) consentLabel.innerHTML = T_CONSENT[l];
+  // Toggle do botão ativo
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.classList.toggle('active',b.dataset.lang===l);
+  });
+}
+
+document.querySelectorAll('.lang-btn').forEach(function(b){
+  b.addEventListener('click',function(){setLang(b.dataset.lang);});
+});
+
+if(currentLang!=='pt')setLang(currentLang);
+</script>
+</body>
+</html>

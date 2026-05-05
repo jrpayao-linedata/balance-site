@@ -1,0 +1,9 @@
+.git
+.github
+__MACOSX
+.DS_Store
+node_modules
+.env*
+*.log
+.vscode
+.idea

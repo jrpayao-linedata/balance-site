@@ -1,0 +1,2618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Balance | A inteligência de dados transformando o saneamento</title>
+<meta name="description" content="Balance by Linedata — Camada corporativa para apoiar ações estratégicas usando inteligência de dados para o setor de saneamento. Transforma o balanço hídrico no DRE do saneamento.">
+
+<!-- Favicon -->
+<link rel="icon" type="image/png" href="logo_clean.png">
+<link rel="apple-touch-icon" href="logo_clean.png">
+
+<!-- Open Graph (LinkedIn, WhatsApp, Facebook) -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://balance.ia.br/">
+<meta property="og:title" content="Balance | A inteligência de dados transformando o saneamento">
+<meta property="og:description" content="Camada corporativa de decisão para o setor de saneamento. Transforma o balanço hídrico em DRE do saneamento.">
+<meta property="og:image" content="https://balance.ia.br/logo_clean.png">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Balance by Linedata">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Balance | A inteligência de dados transformando o saneamento">
+<meta name="twitter:description" content="Camada corporativa de decisão para o setor de saneamento.">
+<meta name="twitter:image" content="https://balance.ia.br/logo_clean.png">
+
+<!-- Robots / Canonical -->
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://balance.ia.br/">
+
+<!-- Google Analytics 4 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2NHPHX3MXJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2NHPHX3MXJ');
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+/* ─── Reset & Base ─── */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --navy-deep: #060d1a;
+  --navy: #0b1a2e;
+  --navy-mid: #0f2240;
+  --navy-light: #163058;
+  --blue-accent: #2196F3;
+  --blue-bright: #42a5f5;
+  --blue-glow: #1e88e5;
+  --blue-pale: #90caf9;
+  --white: #f0f4f8;
+  --white-soft: #c8d6e5;
+  --white-muted: #8b9bb5;
+  --green-accent: #4caf50;
+  --orange-accent: #ff7043;
+  --red-muted: #ef5350;
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body: 'DM Sans', -apple-system, sans-serif;
+  --max-w: 1200px;
+  --section-py: clamp(80px, 10vw, 140px);
+}
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: var(--font-body);
+  background: var(--navy-deep);
+  color: var(--white);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 clamp(20px, 4vw, 60px); }
+
+/* ─── Subtle Background Canvas ─── */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background:
+    radial-gradient(ellipse 80% 50% at 20% 0%, rgba(33,150,243,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(33,150,243,0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Grid Pattern (subtle tech motif) ─── */
+.grid-pattern {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image:
+    linear-gradient(rgba(33,150,243,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(33,150,243,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  mask-image: radial-gradient(ellipse 70% 50% at 50% 50%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 50% at 50% 50%, black 20%, transparent 70%);
+}
+
+/* ─── Water Flow Lines (decorative) ─── */
+.flow-lines {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.06;
+}
+
+/* ─── Navigation ─── */
+.nav {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  z-index: 1000;
+  padding: 0 clamp(20px, 4vw, 60px);
+  transition: background 0.4s, backdrop-filter 0.4s, box-shadow 0.4s;
+}
+.nav.scrolled {
+  background: rgba(6,13,26,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 1px 0 rgba(33,150,243,0.1);
+}
+.nav-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+.nav-logo { height: 32px; width: auto; opacity: 0.95; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--white-soft);
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a:hover { color: var(--white); }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 1.5px;
+  background: var(--blue-accent);
+  transition: width 0.3s;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 24px;
+  border: 1.5px solid var(--blue-accent);
+  border-radius: 6px;
+  color: var(--blue-accent) !important;
+  transition: all 0.3s;
+  letter-spacing: 0.02em;
+}
+.nav-cta:hover {
+  background: var(--blue-accent);
+  color: var(--white) !important;
+}
+.nav-cta::after { display: none !important; }
+
+.nav-mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.nav-mobile-toggle span {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--white-soft);
+  margin: 5px 0;
+  transition: 0.3s;
+}
+
+/* ─── Hero ─── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 100% 80% at 30% 20%, rgba(15,34,64,0.9) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(33,150,243,0.06) 0%, transparent 50%),
+    var(--navy-deep);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+}
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border: 1px solid rgba(33,150,243,0.25);
+  border-radius: 100px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--blue-pale);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 28px;
+  background: rgba(33,150,243,0.06);
+}
+.hero-badge::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue-accent);
+  box-shadow: 0 0 8px var(--blue-accent);
+}
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 5.5vw, 4.2rem);
+  line-height: 1.15;
+  color: var(--white);
+  margin-bottom: 24px;
+  font-weight: 400;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--blue-accent);
+}
+.hero-sub {
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  color: var(--white-soft);
+  line-height: 1.7;
+  margin-bottom: 40px;
+  max-width: 580px;
+  font-weight: 300;
+}
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: var(--blue-accent);
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  letter-spacing: 0.01em;
+}
+.btn-primary:hover {
+  background: var(--blue-glow);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 30px rgba(33,150,243,0.25);
+}
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 32px;
+  background: transparent;
+  color: var(--white-soft);
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.btn-secondary:hover {
+  border-color: rgba(255,255,255,0.35);
+  color: var(--white);
+}
+
+/* ─── Hero Decorative Flowing SVG ─── */
+.hero-flow {
+  position: absolute;
+  right: -5%;
+  top: 15%;
+  width: 55%;
+  height: 70%;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* ─── Section Styles ─── */
+section {
+  position: relative;
+  padding: var(--section-py) 0;
+}
+.section-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--blue-accent);
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4vw, 2.8rem);
+  line-height: 1.2;
+  color: var(--white);
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+.section-subtitle {
+  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
+  color: var(--white-muted);
+  max-width: 640px;
+  line-height: 1.7;
+  font-weight: 300;
+}
+.section-divider {
+  width: 48px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--blue-accent), transparent);
+  margin: 20px 0 0;
+}
+
+/* ─── Separator Lines ─── */
+.sep {
+  border: none;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(33,150,243,0.12), transparent);
+  margin: 0;
+}
+
+/* ─── Challenge Section ─── */
+.challenge { background: var(--navy-deep); }
+.challenge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 56px;
+}
+.challenge-card {
+  padding: 32px;
+  background: rgba(15,34,64,0.4);
+  border: 1px solid rgba(33,150,243,0.08);
+  border-radius: 12px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.challenge-card:hover {
+  border-color: rgba(33,150,243,0.2);
+  transform: translateY(-2px);
+}
+.challenge-card h3 {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 10px;
+  color: var(--white);
+}
+.challenge-card p {
+  font-size: 0.9rem;
+  color: var(--white-muted);
+  line-height: 1.6;
+  font-weight: 300;
+}
+.challenge-callout {
+  margin-top: 48px;
+  padding: 28px 36px;
+  border-left: 3px solid var(--blue-accent);
+  background: rgba(33,150,243,0.04);
+  border-radius: 0 10px 10px 0;
+}
+.challenge-callout p {
+  font-size: 1.05rem;
+  color: var(--white-soft);
+  font-weight: 400;
+}
+.challenge-callout strong { color: var(--white); }
+
+/* ─── Problem Section ─── */
+.problem { background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%); }
+.problem-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin-top: 56px;
+}
+.problem-box {
+  padding: 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(33,150,243,0.08);
+}
+.problem-box.current { background: rgba(239,83,80,0.04); border-color: rgba(239,83,80,0.15); }
+.problem-box.consequence { background: rgba(255,112,67,0.04); border-color: rgba(255,112,67,0.15); }
+.problem-box h3 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.problem-box.current h3 { color: var(--red-muted); }
+.problem-box.consequence h3 { color: var(--orange-accent); }
+.problem-box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.problem-box li {
+  font-size: 0.9rem;
+  color: var(--white-soft);
+  padding-left: 20px;
+  position: relative;
+  line-height: 1.6;
+  font-weight: 300;
+}
+.problem-box.current li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(239,83,80,0.5);
+}
+.problem-box.consequence li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: rgba(255,112,67,0.5);
+}
+
+/* ─── Water Flow (DRE) Section ─── */
+.dre { background: var(--navy); }
+.dre-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 56px 0 48px;
+  flex-wrap: wrap;
+}
+.dre-step {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+.dre-block {
+  padding: 14px 20px;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  text-align: center;
+  white-space: nowrap;
+  min-width: 110px;
+  transition: transform 0.3s;
+}
+.dre-block:hover { transform: scale(1.05); }
+.dre-block.blue { background: var(--blue-accent); color: var(--white); }
+.dre-block.red { background: var(--red-muted); color: var(--white); }
+.dre-block.orange { background: var(--orange-accent); color: var(--white); }
+.dre-block.green { background: var(--green-accent); color: var(--white); }
+.dre-arrow {
+  color: var(--white-muted);
+  font-size: 1.2rem;
+  margin: 0 6px;
+  opacity: 0.4;
+}
+.dre-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.dre-market, .dre-balance {
+  padding: 36px;
+  border-radius: 12px;
+}
+.dre-market {
+  border: 1px solid rgba(239,83,80,0.15);
+  border-top: 3px solid var(--red-muted);
+  background: rgba(239,83,80,0.03);
+}
+.dre-balance {
+  border: 1px solid rgba(33,150,243,0.15);
+  border-top: 3px solid var(--blue-accent);
+  background: rgba(33,150,243,0.03);
+}
+.dre-market h3, .dre-balance h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.dre-market h3 { color: var(--red-muted); }
+.dre-balance h3 { color: var(--blue-accent); }
+.dre-market p, .dre-balance p {
+  font-size: 0.9rem;
+  color: var(--white-muted);
+  margin-bottom: 16px;
+  font-weight: 300;
+}
+.dre-balance p { color: var(--white-soft); }
+.dre-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dre-list li {
+  font-size: 0.88rem;
+  color: var(--white-soft);
+  padding-left: 18px;
+  position: relative;
+  font-weight: 300;
+}
+.dre-list li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+}
+.dre-market .dre-list li::before { background: rgba(239,83,80,0.4); }
+.dre-balance .dre-list li::before { background: rgba(33,150,243,0.5); }
+
+/* ─── Solution Section ─── */
+.solution {
+  background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+}
+.solution-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin: 56px 0 48px;
+}
+.solution-card {
+  padding: 32px;
+  background: rgba(15,34,64,0.5);
+  border: 1px solid rgba(33,150,243,0.1);
+  border-radius: 12px;
+}
+.solution-card h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.solution-card p {
+  font-size: 0.92rem;
+  color: var(--white-muted);
+  font-weight: 300;
+}
+.solution-features {
+  padding: 40px;
+  background: rgba(33,150,243,0.04);
+  border: 1px solid rgba(33,150,243,0.1);
+  border-radius: 12px;
+  margin-bottom: 48px;
+}
+.solution-features h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--blue-accent);
+  margin-bottom: 24px;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+.feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--white-soft);
+  font-weight: 300;
+}
+.feature-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--blue-accent);
+  flex-shrink: 0;
+  margin-top: 6px;
+  opacity: 0.7;
+}
+.solution-highlight {
+  text-align: center;
+  padding: 32px;
+  background: var(--blue-accent);
+  border-radius: 12px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--white);
+  letter-spacing: 0.01em;
+}
+
+/* ─── Differentials Section ─── */
+.differentials { background: var(--navy-deep); }
+.diff-banner {
+  text-align: center;
+  padding: 20px;
+  background: rgba(33,150,243,0.08);
+  border: 1px solid rgba(33,150,243,0.15);
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--white);
+  margin-bottom: 48px;
+  margin-top: 48px;
+}
+.diff-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin-bottom: 48px;
+}
+.diff-card {
+  padding: 32px;
+  background: rgba(15,34,64,0.4);
+  border: 1px solid rgba(33,150,243,0.08);
+  border-radius: 12px;
+  transition: border-color 0.3s;
+}
+.diff-card:hover { border-color: rgba(33,150,243,0.2); }
+.diff-icon {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+  opacity: 0.8;
+}
+.diff-card h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.diff-card p {
+  font-size: 0.88rem;
+  color: var(--white-muted);
+  line-height: 1.6;
+  font-weight: 300;
+}
+.diff-footer {
+  text-align: center;
+  padding: 24px;
+  border: 1px solid rgba(33,150,243,0.15);
+  border-radius: 10px;
+  background: rgba(33,150,243,0.04);
+}
+.diff-footer p {
+  font-size: 1rem;
+  color: var(--blue-pale);
+  font-weight: 400;
+}
+
+/* ─── Product Section ─── */
+.product {
+  background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%);
+}
+.product-modules {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin: 56px 0 48px;
+}
+.module-card {
+  padding: 36px 28px;
+  background: rgba(15,34,64,0.5);
+  border: 1px solid rgba(33,150,243,0.08);
+  border-radius: 12px;
+  border-top: 3px solid var(--blue-accent);
+  transition: transform 0.3s, border-color 0.3s;
+}
+.module-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(33,150,243,0.2);
+  border-top-color: var(--blue-accent);
+}
+.module-name {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--blue-accent);
+  margin-bottom: 6px;
+}
+.module-tagline {
+  font-size: 0.82rem;
+  color: var(--white-muted);
+  margin-bottom: 20px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+.module-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.module-features li {
+  font-size: 0.85rem;
+  color: var(--white-soft);
+  padding-left: 16px;
+  position: relative;
+  font-weight: 300;
+  line-height: 1.5;
+}
+.module-features li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 7px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--blue-accent);
+  opacity: 0.6;
+}
+
+/* ─── Agents ─── */
+.agents-title {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--white);
+  margin-bottom: 8px;
+  font-weight: 400;
+}
+.agents-subtitle {
+  font-size: 0.9rem;
+  color: var(--white-muted);
+  margin-bottom: 40px;
+  font-weight: 300;
+}
+.agents-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+.agent-card {
+  padding: 28px 24px 24px;
+  background: rgba(15,34,64,0.6);
+  border: 1px solid rgba(33,150,243,0.15);
+  border-top: 3px solid var(--blue-accent);
+  border-radius: 10px;
+  transition: all 0.35s;
+  cursor: default;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.agent-card:hover {
+  border-color: rgba(33,150,243,0.5);
+  border-top-color: var(--blue-bright);
+  background: rgba(15,34,64,0.8);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 32px rgba(33,150,243,0.12);
+}
+.agent-number {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--blue-accent);
+  letter-spacing: 0.1em;
+  margin-bottom: 10px;
+  opacity: 0.7;
+}
+.agent-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+.agent-desc {
+  font-size: 0.82rem;
+  color: var(--white-muted);
+  line-height: 1.6;
+  font-weight: 300;
+  margin-bottom: 16px;
+  flex: 1;
+}
+.agent-value {
+  font-size: 0.8rem;
+  color: var(--blue-pale);
+  font-weight: 500;
+  padding: 10px 12px;
+  background: rgba(33,150,243,0.08);
+  border-radius: 6px;
+  border-left: 2px solid var(--blue-accent);
+  line-height: 1.5;
+}
+
+/* ─── Experience Section (videos placeholder) ─── */
+.experience { background: var(--navy); }
+.experience-tagline {
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+  color: var(--white-soft);
+  margin-bottom: 16px;
+  font-weight: 400;
+  max-width: 700px;
+}
+.experience-desc {
+  font-size: 0.95rem;
+  color: var(--white-muted);
+  max-width: 640px;
+  line-height: 1.7;
+  font-weight: 300;
+  margin-bottom: 48px;
+}
+
+/* ─── Slider ─── */
+.slider-wrapper {
+  position: relative;
+  margin-bottom: 48px;
+}
+.slider-viewport {
+  overflow: hidden;
+  border-radius: 14px;
+  border: 1px solid rgba(33,150,243,0.12);
+  background: rgba(11,26,46,0.6);
+}
+.slider-track {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.slider-slide {
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.slider-video {
+  aspect-ratio: 16/9;
+  background: #050c18;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.slider-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #050c18;
+}
+.video-placeholder {
+  text-align: center;
+  color: var(--white-muted);
+  font-size: 0.85rem;
+}
+.video-placeholder svg {
+  width: 56px;
+  height: 56px;
+  margin-bottom: 10px;
+  opacity: 0.25;
+}
+.slider-caption {
+  padding: 24px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(15,34,64,0.4);
+  border-top: 1px solid rgba(33,150,243,0.08);
+}
+.slider-caption-text h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 2px;
+}
+.slider-caption-text p {
+  font-size: 0.88rem;
+  color: var(--white-muted);
+  font-weight: 300;
+}
+
+/* Slider controls */
+.slider-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.slider-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(33,150,243,0.2);
+  background: rgba(15,34,64,0.6);
+  color: var(--white-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.slider-btn:hover {
+  background: rgba(33,150,243,0.15);
+  border-color: rgba(33,150,243,0.4);
+  color: var(--white);
+}
+.slider-dots {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.slider-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.15);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.slider-dot.active {
+  background: var(--blue-accent);
+  box-shadow: 0 0 8px rgba(33,150,243,0.3);
+}
+.slider-counter {
+  font-size: 0.78rem;
+  color: var(--white-muted);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+}
+
+.slider-nav-outside {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+.experience-bottom {
+  text-align: center;
+}
+.experience-bottom p {
+  font-size: 1.1rem;
+  color: var(--white-soft);
+  font-weight: 500;
+}
+.experience-bottom p span {
+  display: block;
+  margin-top: 4px;
+  font-weight: 300;
+  font-size: 0.95rem;
+  color: var(--white-muted);
+}
+
+/* ─── Architecture Section ─── */
+.architecture { background: linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%); }
+.arch-diagram {
+  margin: 56px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  align-items: center;
+}
+.arch-top {
+  width: 100%;
+  max-width: 700px;
+  padding: 28px 36px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 12px;
+  text-align: center;
+}
+.arch-top h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 4px;
+}
+.arch-top p {
+  font-size: 0.9rem;
+  color: var(--white-muted);
+  font-weight: 300;
+}
+.arch-connector {
+  width: 2px;
+  height: 32px;
+  background: linear-gradient(180deg, rgba(33,150,243,0.3), rgba(33,150,243,0.1));
+}
+.arch-balance {
+  width: 100%;
+  max-width: 700px;
+  padding: 28px 36px;
+  background: rgba(33,150,243,0.08);
+  border: 1px solid rgba(33,150,243,0.2);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+.arch-balance-logo {
+  height: 36px;
+  flex-shrink: 0;
+}
+.arch-balance-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+}
+.arch-balance-features span {
+  font-size: 0.82rem;
+  color: var(--white-soft);
+  font-weight: 400;
+}
+.arch-bottom {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+.arch-pillar {
+  padding: 24px 16px;
+  background: rgba(15,34,64,0.5);
+  border: 1px solid rgba(33,150,243,0.08);
+  border-radius: 10px;
+  border-bottom: 2px solid var(--blue-accent);
+  text-align: center;
+}
+.arch-pillar h4 {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 10px;
+}
+.arch-pillar ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.arch-pillar li {
+  font-size: 0.78rem;
+  color: var(--white-muted);
+  font-weight: 300;
+}
+.arch-pillar-label {
+  margin-top: 12px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--blue-accent);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ─── Implementation ─── */
+.implementation { background: var(--navy-deep); }
+.impl-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 24px;
+  margin-top: 56px;
+}
+.impl-card {
+  padding: 36px;
+  background: rgba(15,34,64,0.4);
+  border: 1px solid rgba(33,150,243,0.08);
+  border-radius: 12px;
+}
+.impl-card h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.impl-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.impl-card li {
+  font-size: 0.88rem;
+  color: var(--white-soft);
+  padding-left: 18px;
+  position: relative;
+  font-weight: 300;
+  line-height: 1.5;
+}
+.impl-card li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--green-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.impl-card.risk li::before {
+  content: '◆';
+  color: var(--blue-accent);
+  font-size: 0.5rem;
+  top: 5px;
+}
+
+/* ─── Impact Section ─── */
+.impact { background: linear-gradient(180deg, var(--navy-deep) 0%, var(--navy) 100%); }
+.impact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  margin: 56px 0 48px;
+}
+.impact-box {
+  padding: 36px;
+  border-radius: 12px;
+  border: 1px solid rgba(33,150,243,0.08);
+  background: rgba(15,34,64,0.4);
+}
+.impact-box h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 20px;
+}
+.impact-box ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.impact-box li {
+  font-size: 0.88rem;
+  color: var(--white-soft);
+  padding-left: 18px;
+  position: relative;
+  font-weight: 300;
+  line-height: 1.5;
+}
+.impact-box li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 8px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--blue-accent);
+  opacity: 0.5;
+}
+.impact-callout {
+  padding: 24px 32px;
+  border-left: 3px solid var(--blue-accent);
+  background: rgba(33,150,243,0.04);
+  border-radius: 0 10px 10px 0;
+}
+.impact-callout p {
+  font-size: 0.95rem;
+  color: var(--white-soft);
+  font-weight: 400;
+}
+
+/* ─── Strategic Summary / CTA ─── */
+.summary {
+  background: var(--navy);
+  position: relative;
+  overflow: hidden;
+}
+.summary-flow {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr auto 1fr;
+  gap: 0;
+  align-items: stretch;
+  margin: 56px 0;
+}
+.summary-col {
+  padding: 32px;
+  background: rgba(15,34,64,0.5);
+  border: 1px solid rgba(33,150,243,0.08);
+  border-radius: 12px;
+}
+.summary-col h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--white);
+  margin-bottom: 16px;
+}
+.summary-col.balance-col {
+  background: rgba(33,150,243,0.06);
+  border-color: rgba(33,150,243,0.15);
+}
+.summary-col.balance-col h3 { color: var(--blue-accent); }
+.summary-col.impact-col h3 { color: var(--green-accent); }
+.summary-col ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.summary-col li {
+  font-size: 0.85rem;
+  color: var(--white-soft);
+  padding-left: 16px;
+  position: relative;
+  font-weight: 300;
+}
+.summary-col li::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 7px;
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--white-muted);
+}
+.summary-col.balance-col li::before { background: var(--blue-accent); opacity: 0.6; }
+.summary-col.impact-col li::before { background: var(--green-accent); opacity: 0.5; }
+.summary-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 12px;
+  color: var(--white-muted);
+  font-size: 1.5rem;
+  opacity: 0.3;
+}
+.summary-bottom {
+  padding: 36px 40px;
+  background: rgba(33,150,243,0.04);
+  border: 1px solid rgba(33,150,243,0.12);
+  border-radius: 12px;
+}
+.summary-bottom-text h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--white);
+  margin-bottom: 6px;
+  font-weight: 400;
+}
+.summary-bottom-text p {
+  font-size: 0.9rem;
+  color: var(--white-muted);
+  font-weight: 300;
+  max-width: 680px;
+}
+
+/* ─── Vision Section ─── */
+.vision { background: var(--navy-deep); }
+.vision-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  margin: 56px 0 48px;
+}
+.vision-card {
+  padding: 32px;
+  background: rgba(15,34,64,0.4);
+  border: 1px solid rgba(33,150,243,0.08);
+  border-radius: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.vision-icon {
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.vision-card h3 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--white);
+  line-height: 1.5;
+}
+.vision-callout {
+  text-align: center;
+  padding: 28px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+}
+.vision-callout p {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--white);
+  font-weight: 400;
+}
+
+/* ─── CTA Final ─── */
+.cta-section {
+  background: linear-gradient(180deg, var(--navy-deep) 0%, #040a14 100%);
+  text-align: center;
+  padding: var(--section-py) 0;
+  position: relative;
+}
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(33,150,243,0.06) 0%, transparent 60%);
+  pointer-events: none;
+}
+.cta-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+  color: var(--white);
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+.cta-section p {
+  font-size: 1rem;
+  color: var(--white-muted);
+  margin-bottom: 36px;
+  max-width: 480px;
+  margin-left: auto;
+  margin-right: auto;
+  font-weight: 300;
+}
+.cta-section .btn-primary {
+  font-size: 1rem;
+  padding: 16px 40px;
+}
+
+/* ─── Footer ─── */
+.footer {
+  background: #030810;
+  border-top: 1px solid rgba(33,150,243,0.06);
+  padding: 56px 0 32px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+  margin-bottom: 48px;
+}
+.footer-brand p {
+  font-size: 0.85rem;
+  color: var(--white-muted);
+  line-height: 1.7;
+  margin-top: 16px;
+  max-width: 280px;
+  font-weight: 300;
+}
+.footer-col h4 {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--white-soft);
+  margin-bottom: 16px;
+}
+.footer-col a {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--white-muted);
+  margin-bottom: 8px;
+  transition: color 0.3s;
+  font-weight: 300;
+}
+.footer-col a:hover { color: var(--white); }
+/* Links sociais com ícone */
+.footer-social-link {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+}
+.footer-social-link svg {
+  flex-shrink: 0;
+  opacity: 0.6;
+  transition: opacity 0.3s;
+}
+.footer-social-link:hover svg { opacity: 1; }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.footer-bottom p {
+  font-size: 0.78rem;
+  color: var(--white-muted);
+  font-weight: 300;
+}
+.footer-legal {
+  display: flex;
+  gap: 24px;
+}
+.footer-legal a {
+  font-size: 0.78rem;
+  color: var(--white-muted);
+  transition: color 0.3s;
+  font-weight: 300;
+}
+.footer-legal a:hover { color: var(--white-soft); }
+
+/* ─── Scroll Animations ─── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.fade-up.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+
+/* ─── Responsive ─── */
+@media (max-width: 900px) {
+  .nav-links { display: none; }
+  .nav-links.open {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 72px;
+    left: 0;
+    width: 100%;
+    background: rgba(6,13,26,0.97);
+    backdrop-filter: blur(20px);
+    padding: 24px;
+    gap: 20px;
+    border-bottom: 1px solid rgba(33,150,243,0.1);
+  }
+  .nav-mobile-toggle { display: block; }
+  .challenge-grid,
+  .product-modules { grid-template-columns: 1fr; }
+  .problem-grid,
+  .solution-intro,
+  .diff-grid,
+  .impact-grid,
+  .dre-bottom,
+  .vision-grid { grid-template-columns: 1fr; }
+  .impl-grid { grid-template-columns: 1fr; }
+  .summary-flow { grid-template-columns: 1fr; gap: 16px; }
+  .summary-arrow { transform: rotate(90deg); padding: 8px 0; }
+  .arch-bottom { grid-template-columns: 1fr 1fr; }
+  .arch-balance { flex-direction: column; gap: 16px; }
+  .footer-top { grid-template-columns: 1fr 1fr; }
+  .dre-flow { gap: 8px; }
+  .dre-step { flex-wrap: wrap; justify-content: center; }
+  .dre-block { min-width: 90px; font-size: 0.65rem; padding: 10px 12px; }
+  .features-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .arch-bottom { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr; }
+  .agents-grid { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2.2rem; }
+}
+
+/* ─── Language Switcher ─── */
+.lang-switcher {
+  display: flex;
+  gap: 2px;
+  margin-left: 8px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 6px;
+  padding: 2px;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.lang-btn {
+  background: none;
+  border: none;
+  color: var(--white-muted);
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.lang-btn:hover {
+  color: var(--white-soft);
+}
+.lang-btn.active {
+  background: rgba(33,150,243,0.15);
+  color: var(--blue-pale);
+}
+@media (max-width: 900px) {
+  .lang-switcher {
+    position: fixed;
+    top: 22px;
+    right: 64px;
+    z-index: 1001;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<!-- ─── Navigation ─── -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <img src="logo_clean.png" alt="Balance by Linedata" class="nav-logo" height="32" style="height:32px;width:auto;">
+<div class="nav-links" id="navLinks">
+      <a href="#desafio" data-i18n="nav_desafio">O Desafio</a>
+      <a href="#solucao" data-i18n="nav_solucao">A Solução</a>
+      <a href="#plataforma" data-i18n="nav_plataforma">A Plataforma</a>
+      <a href="#implantacao" data-i18n="nav_implantacao">Implantação</a>
+      <a href="#impacto" data-i18n="nav_impacto">Impacto</a>
+      <a href="contato.html" class="nav-cta" data-i18n="nav_cta">Fale Conosco</a>
+    </div>
+<div class="lang-switcher" id="langSwitcher">
+      <button class="lang-btn active" data-lang="pt">PT</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="es">ES</button>
+    </div>
+    <button class="nav-mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── Hero ─── -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-pattern"></div>
+  <!-- Decorative flowing lines -->
+  <svg class="hero-flow" viewBox="0 0 600 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 250 Q150 100 300 250 T600 250" stroke="rgba(33,150,243,0.4)" stroke-width="1" fill="none"/>
+    <path d="M0 280 Q150 130 300 280 T600 280" stroke="rgba(33,150,243,0.25)" stroke-width="1" fill="none"/>
+    <path d="M0 310 Q150 160 300 310 T600 310" stroke="rgba(33,150,243,0.15)" stroke-width="1" fill="none"/>
+    <path d="M0 220 Q150 370 300 220 T600 220" stroke="rgba(33,150,243,0.2)" stroke-width="1" fill="none"/>
+    <circle cx="300" cy="250" r="80" stroke="rgba(33,150,243,0.08)" stroke-width="1" fill="none"/>
+    <circle cx="300" cy="250" r="140" stroke="rgba(33,150,243,0.05)" stroke-width="1" fill="none"/>
+    <circle cx="300" cy="250" r="200" stroke="rgba(33,150,243,0.03)" stroke-width="1" fill="none"/>
+  </svg>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge" data-i18n="hero_badge">Balance by Linedata</div>
+      <h1 data-i18n="hero_title">A união entre <em>inteligência de dados</em>, IA e engenharia a serviço do saneamento.</h1>
+      <p class="hero-sub" data-i18n="hero_sub">Dados operacionais, comerciais e territoriais conectados em uma interface única para decisões ágeis, eficientes e auditáveis.</p>
+      <div class="hero-actions">
+        <a href="contato.html?interesse=demo" class="btn-primary">
+          <span data-i18n="hero_btn1">Agendar demonstração</span>
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#solucao" class="btn-secondary" data-i18n="hero_btn2">Conheça a solução</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Challenge ─── -->
+<hr class="sep">
+<section class="challenge" id="desafio">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label" data-i18n="ch_label">O Novo Desafio</span>
+      <h2 class="section-title"><span data-i18n="ch_title">O setor já investiu em tecnologia operacional.<br>O desafio agora é decisório.</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="challenge-grid">
+      <div class="challenge-card fade-up stagger-1">
+        <h3 data-i18n="ch_card1_h">Múltiplos sistemas</h3>
+        <p data-i18n="ch_card1_p">Supervisórios, GIS, sistemas comerciais, modelagem hidráulica e BI corporativo — cada um excelente em seu próprio domínio.</p>
+      </div>
+      <div class="challenge-card fade-up stagger-2">
+        <h3 data-i18n="ch_card2_h">Abundância de dados</h3>
+        <p data-i18n="ch_card2_p">A companhia não sofre por falta de dados. O volume é grande, mas a informação que chega ao decisor é fragmentada.</p>
+      </div>
+      <div class="challenge-card fade-up stagger-3">
+        <h3 data-i18n="ch_card3_h">Especialistas disponíveis</h3>
+        <p data-i18n="ch_card3_p">Times qualificados em operação, comercial e engenharia — que precisam de integração, não de mais ferramentas isoladas.</p>
+      </div>
+    </div>
+    <div class="challenge-callout fade-up">
+      <p data-i18n="ch_callout" style="font-family: var(--font-display);">Mas as decisões estratégicas ainda nascem de informações fragmentadas, limitando o impacto das ações.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Problem ─── -->
+<hr class="sep">
+<section class="problem">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label" data-i18n="pr_label">O Problema</span>
+      <h2 class="section-title"><span data-i18n="pr_title">A perda mais cara é a que não é mensurada.</span></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-box current fade-up stagger-1">
+        <h3 data-i18n="pr_cur_h">Cenário atual</h3>
+        <ul>
+          <li data-i18n="pr_cur_1">Perdas reais analisadas isoladamente</li>
+          <li data-i18n="pr_cur_2">Perdas aparentes tratadas apenas comercialmente</li>
+          <li data-i18n="pr_cur_3">Informações fragmentadas entre áreas</li>
+          <li data-i18n="pr_cur_4">Decisões executivas baseadas em consolidação manual</li>
+          <li data-i18n="pr_cur_5">Volume grande de dados — mas pouca informação acionável</li>
+        </ul>
+      </div>
+      <div class="problem-box consequence fade-up stagger-2">
+        <h3 data-i18n="pr_con_h">As consequências</h3>
+        <ul>
+          <li data-i18n="pr_con_1">Capital direcionado para intervenções com menor retorno marginal</li>
+          <li data-i18n="pr_con_2">A receita potencial permanece não capturada</li>
+          <li data-i18n="pr_con_3">Decisões estratégicas sem base auditável consolidada</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── DRE Flow ─── -->
+<hr class="sep">
+<section class="dre">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label" data-i18n="dre_label">O Gap do Mercado</span>
+      <h2 class="section-title" data-i18n="dre_title">O verdadeiro DRE do saneamento</h2>
+      <p class="section-subtitle" data-i18n="dre_sub">Esse fluxo representa a cadeia de valor da água. Normalmente, ele é analisado em partes — mas o resultado econômico nasce da integração.</p>
+    </div>
+    <div class="dre-flow fade-up">
+      <div class="dre-step">
+        <div class="dre-block blue" data-i18n="dre_b1">Água<br>Produzida</div>
+        <span class="dre-arrow">›</span>
+      </div>
+      <div class="dre-step">
+        <div class="dre-block blue" data-i18n="dre_b2">Água<br>Distribuída</div>
+        <span class="dre-arrow">›</span>
+      </div>
+      <div class="dre-step">
+        <div class="dre-block red" data-i18n="dre_b3">Perdas<br>Reais</div>
+        <span class="dre-arrow">›</span>
+      </div>
+      <div class="dre-step">
+        <div class="dre-block blue" data-i18n="dre_b4">Consumo<br>Medido</div>
+        <span class="dre-arrow">›</span>
+      </div>
+      <div class="dre-step">
+        <div class="dre-block orange" data-i18n="dre_b5">Perdas<br>Aparentes</div>
+        <span class="dre-arrow">›</span>
+      </div>
+      <div class="dre-step">
+        <div class="dre-block blue" data-i18n="dre_b6">Consumo<br>Faturado</div>
+        <span class="dre-arrow">›</span>
+      </div>
+      <div class="dre-step">
+        <div class="dre-block green" data-i18n="dre_b7">Receita<br>Gerada</div>
+      </div>
+    </div>
+    <div class="dre-bottom">
+      <div class="dre-market fade-up stagger-1">
+        <h3 data-i18n="dre_mkt_h">O mercado entrega dados.</h3>
+        <p data-i18n="dre_mkt_p">Mas ninguém entrega a decisão.</p>
+        <ul class="dre-list">
+          <li data-i18n="dre_mkt_1">Perdas reais e aparentes tratadas separadamente</li>
+          <li data-i18n="dre_mkt_2">Sem correlação entre dados hidráulicos e comerciais</li>
+          <li data-i18n="dre_mkt_3">Priorização sem base financeira integrada</li>
+          <li data-i18n="dre_mkt_4">Decisão sem rastreabilidade</li>
+        </ul>
+      </div>
+      <div class="dre-balance fade-up stagger-2">
+        <h3 data-i18n="dre_bal_h">O Balance resolve.</h3>
+        <p data-i18n="dre_bal_p">Transforma o balanço hídrico em DRE do saneamento.</p>
+        <ul class="dre-list">
+          <li data-i18n="dre_bal_1">Linguagem natural sobre inteligência já modelada</li>
+          <li data-i18n="dre_bal_2">Visão executiva integrada para COI e Diretoria</li>
+          <li data-i18n="dre_bal_3">Ranking de criticidade físico-financeira</li>
+          <li data-i18n="dre_bal_4">Memória analítica auditável</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Solution ─── -->
+<hr class="sep">
+<section class="solution" id="solucao">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label" data-i18n="sol_label">A Solução</span>
+      <h2 class="section-title" data-i18n="sol_title">Balance: Inteligência de Decisão para Saneamento</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="solution-intro">
+      <div class="solution-card fade-up stagger-1">
+        <h3 data-i18n="sol_c1_h">Não substitui sistemas.</h3>
+        <p data-i18n="sol_c1_p">Organiza a inteligência acima deles. Integra o que já existe e extrai decisão onde antes havia fragmentação.</p>
+      </div>
+      <div class="solution-card fade-up stagger-2">
+        <h3 data-i18n="sol_c2_h">Não é dashboard.</h3>
+        <p data-i18n="sol_c2_p">Dashboards mostram dados. O Balance transforma dados em decisão estruturada — com ranking, priorização e memória analítica.</p>
+      </div>
+    </div>
+    <div class="solution-features fade-up">
+      <h3 data-i18n="sol_feat_h">Transformamos a operação com:</h3>
+      <div class="features-grid">
+        <div class="feature-item">
+  <span class="feature-dot"></span>
+  <span data-i18n="sol_f1">Conexão entre perdas reais e aparentes</span>
+</div>
+        <div class="feature-item">
+  <span class="feature-dot"></span>
+  <span data-i18n="sol_f2">Correlação entre operação e comercial</span>
+</div>
+        <div class="feature-item">
+  <span class="feature-dot"></span>
+  <span data-i18n="sol_f3">Tradução de indicador técnico em impacto financeiro</span>
+</div>
+        <div class="feature-item">
+  <span class="feature-dot"></span>
+  <span data-i18n="sol_f4">Priorização estruturada por criticidade e retorno</span>
+</div>
+        <div class="feature-item">
+  <span class="feature-dot"></span>
+  <span data-i18n="sol_f5">Base auditável para conformidade regulatória e jurídica</span>
+</div>
+        <div class="feature-item">
+  <span class="feature-dot"></span>
+  <span data-i18n="sol_f6">Integração nativa sobre sistemas existentes sem substituição</span>
+</div>
+      </div>
+    </div>
+    <div class="solution-highlight fade-up" data-i18n="sol_highlight">
+      O Balance transforma o balanço hídrico no DRE do saneamento.
+    </div>
+  </div>
+</section>
+
+<!-- ─── Differentials ─── -->
+<hr class="sep">
+<section class="differentials">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label" data-i18n="diff_label">Diferenciais</span>
+      <h2 class="section-title" data-i18n="diff_title">Inteligência especialista estruturada</h2>
+      <p class="section-subtitle"><span data-i18n="diff_sub">Não é uma ferramenta genérica. São agentes desenvolvidos por engenheiros especializados em saneamento, com décadas de experiência prática no setor.</span></p>
+    </div>
+    <div class="diff-grid">
+      <div class="diff-card fade-up stagger-1">
+        <div class="diff-icon">◇</div>
+        <h3 data-i18n="diff_c1_h">Camada corporativa</h3>
+        <p data-i18n="diff_c1_p">Inteligência aplicada ao saneamento. Construída para integrar a cadeia decisória da companhia.</p>
+      </div>
+      <div class="diff-card fade-up stagger-2">
+        <div class="diff-icon">≋</div>
+        <h3 data-i18n="diff_c2_h">Construída para perdas</h3>
+        <p data-i18n="diff_c2_p">Especificamente projetada para perdas reais e aparentes no setor de saneamento, com profundidade técnica e visão financeira.</p>
+      </div>
+      <div class="diff-card fade-up stagger-3">
+        <div class="diff-icon">◉</div>
+        <h3 data-i18n="diff_c3_h">Metodologia IWA/SINISA</h3>
+        <p data-i18n="diff_c3_p">Baseada nas principais referências técnicas do setor, garantindo aderência metodológica e comparabilidade institucional.</p>
+      </div>
+      <div class="diff-card fade-up stagger-4">
+        <div class="diff-icon">⚙</div>
+        <h3 data-i18n="diff_c4_h">Integração nativa</h3>
+        <p data-i18n="diff_c4_p">Integração nativa com Data Lakes, sistemas GIS e supervisórios. Sem duplicação de base e sem deslocamento de dados.</p>
+      </div>
+    </div>
+    <div class="diff-footer fade-up">
+      <p data-i18n="diff_footer">Nosso diferencial: décadas de experiência prática no setor de saneamento.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Product ─── -->
+<hr class="sep">
+<section class="platform" id="plataforma">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label" data-i18n="prod_label">A Plataforma</span>
+      <h2 class="section-title" data-i18n="prod_title">Plataforma e Agentes Especialistas</h2>
+      <p class="section-subtitle"><span data-i18n="prod_sub">Módulos integrados que entregam inteligência analítica, conversacional e territorial em uma experiência unificada.</span></p>
+    </div>
+
+    <div class="product-modules">
+      <div class="module-card fade-up stagger-1">
+        <div class="module-name" data-i18n="mod1_name">Insight</div>
+        <div class="module-tagline" data-i18n="mod1_tag">Inteligência Estruturada para Decisão Executiva</div>
+        <ul class="module-features">
+          <li data-i18n="mod1_1">Consolida perdas reais e aparentes</li>
+          <li data-i18n="mod1_2">Gera ranking físico-financeiro</li>
+          <li data-i18n="mod1_3">Identifica padrões e anomalias</li>
+          <li data-i18n="mod1_4">Sintetiza insights acionáveis</li>
+        </ul>
+      </div>
+      <div class="module-card fade-up stagger-2">
+        <div class="module-name" data-i18n="mod2_name">Chat</div>
+        <div class="module-tagline" data-i18n="mod2_tag">Interação Natural com Governança e Rastreabilidade</div>
+        <ul class="module-features">
+          <li data-i18n="mod2_1">Linguagem natural via plataforma ou WhatsApp</li>
+          <li data-i18n="mod2_2">Conversão automática para SQL</li>
+          <li data-i18n="mod2_3">Rastreabilidade completa de consultas</li>
+          <li data-i18n="mod2_4">Governança sobre cada interação</li>
+        </ul>
+      </div>
+      <div class="module-card fade-up stagger-3">
+        <div class="module-name" data-i18n="mod3_name">Field</div>
+        <div class="module-tagline" data-i18n="mod3_tag">Inteligência Territorial Integrada</div>
+        <ul class="module-features">
+          <li data-i18n="mod3_1">Análise territorial de criticidade</li>
+          <li data-i18n="mod3_2">Cruzamento técnico + comercial geolocalizado</li>
+          <li data-i18n="mod3_3">Narrativa analítica contextualizada</li>
+          <li data-i18n="mod3_4">Decisão com dimensão geográfica</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Agents -->
+    <h3 class="agents-title fade-up" data-i18n="agents_title">Agentes Especialistas</h3>
+    <p class="agents-subtitle fade-up" data-i18n="agents_sub">Cada agente foi desenvolvido por engenheiros especializados em saneamento e operam sobre os dados da sua companhia.</p>
+    <div class="agents-grid">
+      <div class="agent-card fade-up">
+        <div class="agent-number" data-i18n="ag1_num">AGENTE 01</div>
+        <div class="agent-name" data-i18n="ag1_n">Perdas Reais / Aparentes</div>
+        <div class="agent-desc" data-i18n="ag1_d">Integra dados operacionais e comerciais para identificar perdas físicas e inconsistências de medição, gerando ranking de criticidade.</div>
+        <div class="agent-value" data-i18n="ag1_v">Direciona ações para os pontos com maior impacto físico-financeiro.</div>
+      </div>
+      <div class="agent-card fade-up">
+        <div class="agent-number" data-i18n="ag2_num">AGENTE 02</div>
+        <div class="agent-name" data-i18n="ag2_n">Operacional Água</div>
+        <div class="agent-desc" data-i18n="ag2_d">Monitora padrões operacionais e identifica anomalias hidráulicas, potenciais falhas e oportunidades de otimização na rede.</div>
+        <div class="agent-value" data-i18n="ag2_v">Reduz riscos operacionais e melhora a manutenção preventiva.</div>
+      </div>
+      <div class="agent-card fade-up">
+        <div class="agent-number" data-i18n="ag3_num">AGENTE 03</div>
+        <div class="agent-name" data-i18n="ag3_n">Operacional Esgoto</div>
+        <div class="agent-desc" data-i18n="ag3_d">Integra dados operacionais, rede de esgotamento e análise climática para identificar riscos de extravasamento e sobrecarga.</div>
+        <div class="agent-value" data-i18n="ag3_v">Antecipa riscos operacionais e ambientais com priorização inteligente.</div>
+      </div>
+      <div class="agent-card fade-up">
+        <div class="agent-number" data-i18n="ag4_num">AGENTE 04</div>
+        <div class="agent-name" data-i18n="ag4_n">Eficiência Comercial</div>
+        <div class="agent-desc" data-i18n="ag4_d">Analisa faturamento, medição e cadastros para identificar medidores ineficientes, inconsistências e oportunidades de otimização.</div>
+        <div class="agent-value" data-i18n="ag4_v">Aumenta captura de receita com priorização orientada por dados.</div>
+      </div>
+      <div class="agent-card fade-up">
+        <div class="agent-number" data-i18n="ag5_num">AGENTE 05</div>
+        <div class="agent-name" data-i18n="ag5_n">Regulatório</div>
+        <div class="agent-desc" data-i18n="ag5_d">Monitora indicadores regulatórios, simula cenários e gera relatórios estruturados para conformidade e gestão regulatória.</div>
+        <div class="agent-value" data-i18n="ag5_v">Reduz riscos de não conformidade e melhora a governança.</div>
+      </div>
+      <div class="agent-card fade-up">
+        <div class="agent-number" data-i18n="ag6_num">AGENTE 06</div>
+        <div class="agent-name" data-i18n="ag6_n">Engenharia e Projetos</div>
+        <div class="agent-desc" data-i18n="ag6_d">Correlaciona dados operacionais, comerciais e de ativos para priorizar obras com maior retorno real.</div>
+        <div class="agent-value" data-i18n="ag6_v">Melhora alocação de CAPEX e retorno em infraestrutura.</div>
+      </div>
+      <div class="agent-card fade-up">
+        <div class="agent-number" data-i18n="ag7_num">AGENTE 07</div>
+        <div class="agent-name" data-i18n="ag7_n">Eficiência Energética</div>
+        <div class="agent-desc" data-i18n="ag7_d">Analisa padrões de consumo energético de estações e bombeamento, identificando oportunidades de otimização.</div>
+        <div class="agent-value" data-i18n="ag7_v">Reduz custos operacionais e melhora eficiência energética.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Experience / Videos ─── -->
+<hr class="sep">
+<section class="experience" id="experiencia">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label" data-i18n="exp_label">A Experiência</span>
+      <h2 class="section-title"><span data-i18n="exp_title">A inteligência do saneamento,<br>com a simplicidade de uma conversa</span></h2>
+      <p class="experience-desc" data-i18n="exp_desc">Por trás da experiência, o Balance conecta dados operacionais, comerciais, territoriais e históricos em uma camada única de inteligência especialista em saneamento. Na ponta, a interação é simples: perguntar, entender, comparar, priorizar e decidir.</p>
+    </div>
+    <div class="slider-wrapper fade-up">
+      <div class="slider-viewport" id="sliderViewport">
+        <div class="slider-track" id="sliderTrack">
+          <!-- Slide 1: Insight -->
+          <div class="slider-slide">
+            <div class="slider-video">
+              <video src="DashAI.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Demonstração do módulo Insight: dashboards analíticos com indicadores acionáveis para decisão executiva"></video>
+            </div>
+            <div class="slider-caption">
+              <div class="slider-caption-text">
+                <h4 data-i18n="exp_s1_h">Insight — Indicadores Acionáveis</h4>
+                <p data-i18n="exp_s1_p">Inteligência analítica estruturada para decisão executiva</p>
+              </div>
+              <div class="slider-controls">
+                <div class="slider-counter"><span id="slideNum">1</span> / <span id="slideTotal">3</span></div>
+                <button class="slider-btn" onclick="slideMove(-1)" aria-label="Anterior">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="slider-btn" onclick="slideMove(1)" aria-label="Próximo">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 2: Chat -->
+          <div class="slider-slide">
+            <div class="slider-video">
+              <video src="DatachatAI.mp4" muted loop playsinline preload="none" aria-label="Demonstração do módulo Chat: interação em linguagem natural sobre dados governados"></video>
+            </div>
+            <div class="slider-caption">
+              <div class="slider-caption-text">
+                <h4 data-i18n="exp_s2_h">Chat — Dados Conversacionais</h4>
+                <p data-i18n="exp_s2_p">Interação em linguagem natural com governança e rastreabilidade</p>
+              </div>
+              <div class="slider-controls">
+                <div class="slider-counter"><span>2</span> / <span>3</span></div>
+                <button class="slider-btn" onclick="slideMove(-1)" aria-label="Anterior">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="slider-btn" onclick="slideMove(1)" aria-label="Próximo">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Slide 3: Field (placeholder) -->
+          <div class="slider-slide">
+            <div class="slider-video">
+              <video src="Field.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Demonstração do módulo Field: mapas generativos e inteligência territorial integrada"></video>
+            </div>
+            <div class="slider-caption">
+              <div class="slider-caption-text">
+                <h4 data-i18n="exp_s3_h">Field — Mapas Generativos</h4>
+                <p data-i18n="exp_s3_p">Inteligência geoespacial e territorial integrada</p>
+              </div>
+              <div class="slider-controls">
+                <div class="slider-counter"><span>3</span> / <span>3</span></div>
+                <button class="slider-btn" onclick="slideMove(-1)" aria-label="Anterior">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10 4l-4 4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="slider-btn" onclick="slideMove(1)" aria-label="Próximo">
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- External dots nav -->
+      <div class="slider-nav-outside">
+        <div class="slider-dots" id="sliderDots">
+          <div class="slider-dot active" onclick="slideTo(0)"></div>
+          <div class="slider-dot" onclick="slideTo(1)"></div>
+          <div class="slider-dot" onclick="slideTo(2)"></div>
+        </div>
+      </div>
+    </div>
+    <div class="experience-bottom fade-up">
+      <p data-i18n="exp_bottom">Tecnologia robusta. Experiência sem atrito. <span data-i18n="exp_bottom2">Impacto no negócio.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Architecture ─── -->
+<hr class="sep">
+<section class="architecture">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label" data-i18n="arch_label">Arquitetura</span>
+      <h2 class="section-title" data-i18n="arch_title">Camada de decisão integrada</h2>
+      <p class="section-subtitle"><span data-i18n="arch_sub">O Balance se posiciona acima dos sistemas existentes, integrando dados sem substituir plataformas.</span></p>
+    </div>
+    <div class="arch-diagram fade-up">
+      <div class="arch-top">
+        <h3 data-i18n="arch_top_h">Diretoria / COI / CCO / Gestão Estratégica</h3>
+        <p data-i18n="arch_top_p">Decisão integrada com impacto financeiro claro</p>
+      </div>
+      <div class="arch-connector"></div>
+      <div class="arch-balance">
+        <img src="logo_clean.png" alt="Balance" height="36" style="height:36px;width:auto;flex-shrink:0;">
+        <div class="arch-balance-features">
+          <span data-i18n="arch_bf1">Correlação hidráulica + comercial</span>
+          <span data-i18n="arch_bf2">Priorização físico-financeira</span>
+          <span data-i18n="arch_bf3">Inteligência auditável</span>
+          <span data-i18n="arch_bf4">Linguagem natural</span>
+        </div>
+      </div>
+      <div class="arch-connector"></div>
+      <div class="arch-bottom">
+        <div class="arch-pillar">
+          <h4 data-i18n="arch_p1_h">Operação</h4>
+          <ul>
+            <li data-i18n="arch_p1_i1">Supervisório/COI</li>
+            <li data-i18n="arch_p1_i2">Telemetria</li>
+            <li data-i18n="arch_p1_i3">Sensoriamento</li>
+          </ul>
+          <div class="arch-pillar-label" data-i18n="arch_p1_l">Tempo real</div>
+        </div>
+        <div class="arch-pillar">
+          <h4 data-i18n="arch_p2_h">Eng. & Ativos</h4>
+          <ul>
+            <li>GIS</li>
+            <li data-i18n="arch_p2_i2">Cadastro técnico</li>
+            <li data-i18n="arch_p2_i3">Modelagem hidráulica</li>
+          </ul>
+          <div class="arch-pillar-label" data-i18n="arch_p2_l">Estrutura territorial</div>
+        </div>
+        <div class="arch-pillar">
+          <h4 data-i18n="arch_p3_h">Comercial</h4>
+          <ul>
+            <li data-i18n="arch_p3_i1">Sistema comercial</li>
+            <li data-i18n="arch_p3_i2">Micromedição</li>
+            <li data-i18n="arch_p3_i3">Faturamento</li>
+          </ul>
+          <div class="arch-pillar-label" data-i18n="arch_p3_l">Gestão de receita</div>
+        </div>
+        <div class="arch-pillar">
+          <h4 data-i18n="arch_p4_h">Dados</h4>
+          <ul>
+            <li>Data Lake</li>
+            <li>Data Warehouse</li>
+            <li data-i18n="arch_p4_i3">Planilhas, PDF, Imagens, Vídeos</li>
+            <li data-i18n="arch_p4_i4">Dados Geográficos</li>
+            <li data-i18n="arch_p4_i5">Metadados</li>
+          </ul>
+          <div class="arch-pillar-label" data-i18n="arch_p4_l">Governança</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Implementation ─── -->
+<hr class="sep">
+<section class="implementation" id="implantacao">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label" data-i18n="impl_label">Implantação</span>
+      <h2 class="section-title" data-i18n="impl_title">Implantação sem riscos</h2>
+      <p class="section-subtitle"><span data-i18n="impl_sub">Ativação de inteligência sobre dados já existentes. Sem transformação estrutural onerosa.</span></p>
+    </div>
+    <div class="impl-grid">
+      <div class="impl-card fade-up stagger-1">
+        <h3 data-i18n="impl_c1_h">Entregamos</h3>
+        <ul>
+          <li data-i18n="impl_c1_1">Consolidação integrada de perdas reais e aparentes</li>
+          <li data-i18n="impl_c1_2">Ranking físico-financeiro corporativo único</li>
+          <li data-i18n="impl_c1_3">Painel executivo consolidado</li>
+          <li data-i18n="impl_c1_4">Base auditável estruturada</li>
+        </ul>
+      </div>
+      <div class="impl-card risk fade-up stagger-2">
+        <h3 data-i18n="impl_c2_h">Baixo risco, alta aderência</h3>
+        <ul>
+          <li data-i18n="impl_c2_1">Dentro do Data Lake corporativo</li>
+          <li data-i18n="impl_c2_2">Sem duplicação de base</li>
+          <li data-i18n="impl_c2_3">Sem substituição de sistemas</li>
+          <li data-i18n="impl_c2_4">Sem deslocamento de dados</li>
+          <li data-i18n="impl_c2_5">Preservação total dos investimentos</li>
+        </ul>
+      </div>
+      <div class="impl-card fade-up stagger-3">
+        <h3 data-i18n="impl_c3_h">Modelo operacional</h3>
+        <ul>
+          <li data-i18n="impl_c3_1">Onboarding assistido por especialistas</li>
+          <li data-i18n="impl_c3_2">Configuração sobre infraestrutura existente</li>
+          <li data-i18n="impl_c3_3">Governança integrada desde o primeiro dia</li>
+          <li data-i18n="impl_c3_4">Suporte contínuo e evolução da plataforma</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Vision ─── -->
+<hr class="sep">
+<section class="vision">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label" data-i18n="vis_label">Visão Estratégica</span>
+      <h2 class="section-title" data-i18n="vis_title">Decidir melhor é vantagem competitiva</h2>
+      <p class="section-subtitle"><span data-i18n="vis_sub">O setor caminha para um cenário que exige decisões mais rápidas, integradas e rastreáveis.</span></p>
+    </div>
+    <div class="vision-grid">
+      <div class="vision-card fade-up stagger-1">
+        <div class="vision-icon">⚖</div>
+        <h3 data-i18n="vis_1">Pressão regulatória crescente</h3>
+      </div>
+      <div class="vision-card fade-up stagger-2">
+        <div class="vision-icon">◎</div>
+        <h3 data-i18n="vis_2">Redução progressiva de especialistas</h3>
+      </div>
+      <div class="vision-card fade-up stagger-3">
+        <div class="vision-icon">↗</div>
+        <h3 data-i18n="vis_3">Necessidade de previsibilidade financeira</h3>
+      </div>
+      <div class="vision-card fade-up stagger-4">
+        <div class="vision-icon">◆</div>
+        <h3 data-i18n="vis_4">Eficiência como diferencial competitivo</h3>
+      </div>
+    </div>
+    <div class="vision-callout fade-up">
+      <p data-i18n="vis_callout">O saneamento entrou em uma nova fase. Navegar nela exige estratégia integrada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Impact ─── -->
+<hr class="sep">
+<section class="impact" id="impacto">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label" data-i18n="imp_label">Impacto Financeiro</span>
+      <h2 class="section-title" data-i18n="imp_title">Melhore sua decisão com alocação eficiente.</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="impact-grid">
+      <div class="impact-box fade-up stagger-1">
+        <h3 data-i18n="imp_c1_h">Priorização num oceano de variáveis</h3>
+        <ul>
+          <li data-i18n="imp_c1_1">Setores com maior impacto físico-financeiro combinado</li>
+          <li data-i18n="imp_c1_2">Intervenções com maior retorno marginal estimado</li>
+          <li data-i18n="imp_c1_3">Ações com maior probabilidade de recuperação</li>
+        </ul>
+      </div>
+      <div class="impact-box fade-up stagger-2">
+        <h3 data-i18n="imp_c2_h">O foco</h3>
+        <ul>
+          <li data-i18n="imp_c2_1">Reduz subalocação de CAPEX</li>
+          <li data-i18n="imp_c2_2">Acelera captura de receita potencial</li>
+          <li data-i18n="imp_c2_3">Reduz esforço gerencial improdutivo</li>
+          <li data-i18n="imp_c2_4">Aumenta previsibilidade de retorno</li>
+        </ul>
+      </div>
+    </div>
+    <div class="impact-callout fade-up">
+      <p data-i18n="imp_callout">Sem transformação estrutural onerosa. Ativação de inteligência sobre dados já existentes.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ─── Strategic Summary ─── -->
+<hr class="sep">
+<section class="summary">
+  <div class="container">
+    <div class="fade-up">
+      <span class="section-label" data-i18n="sum_label">Sumário Estratégico</span>
+      <h2 class="section-title" data-i18n="sum_title">A transformação em perspectiva</h2>
+    </div>
+    <div class="summary-flow fade-up">
+      <div class="summary-col">
+        <h3 data-i18n="sum_c1_h">Hoje</h3>
+        <ul>
+          <li data-i18n="sum_c1_1">Domínio tecnológico robusto</li>
+          <li data-i18n="sum_c1_2">Dados distribuídos entre sistemas</li>
+          <li data-i18n="sum_c1_3">Priorização fragmentada</li>
+          <li data-i18n="sum_c1_4">Consolidação manual de informação</li>
+        </ul>
+      </div>
+      <div class="summary-arrow">→</div>
+      <div class="summary-col balance-col">
+        <h3 data-i18n="sum_c2_h">Com o Balance</h3>
+        <ul>
+          <li data-i18n="sum_c2_1">Correlação hidráulica + comercial</li>
+          <li data-i18n="sum_c2_2">Priorização estruturada por criticidade</li>
+          <li data-i18n="sum_c2_3">Base auditável de decisão</li>
+          <li data-i18n="sum_c2_4">Linguagem natural sobre dados modelados</li>
+        </ul>
+      </div>
+      <div class="summary-arrow">→</div>
+      <div class="summary-col impact-col">
+        <h3 data-i18n="sum_c3_h">Impacto</h3>
+        <ul>
+          <li data-i18n="sum_c3_1">Melhor alocação de capital</li>
+          <li data-i18n="sum_c3_2">Maior previsibilidade financeira</li>
+          <li data-i18n="sum_c3_3">Aceleração de otimização operacional</li>
+          <li data-i18n="sum_c3_4">Governança fortalecida</li>
+        </ul>
+      </div>
+    </div>
+    <div class="summary-bottom fade-up">
+      <div class="summary-bottom-text">
+        <h3 data-i18n="sum_bot_h">O Balance não é uma ferramenta adicional.</h3>
+        <p data-i18n="sum_bot_p">É uma camada que organiza a inteligência já existente. Inteligência de dados especialista, modelada por décadas no saneamento, sobre dados governados e sistemas consolidados.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ─── CTA ─── -->
+<section class="cta-section">
+  <div class="container">
+    <h2 class="fade-up" data-i18n="cta_title">Pronto para decidir melhor?</h2>
+    <p class="fade-up" data-i18n="cta_desc">Agende uma demonstração e conheça como o Balance pode transformar a tomada de decisão na sua companhia.</p>
+    <a href="contato.html?interesse=demo" class="btn-primary fade-up">
+      <span data-i18n="cta_btn">Fale com nosso time</span>
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ─── Footer ─── -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <img src="logo_clean.png" alt="Balance by Linedata" height="28" style="height:28px;width:auto;">
+        <p data-i18n="ft_desc">A camada corporativa que une engenharia, inteligência de dados e IA para o saneamento.</p>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="ft_plataforma">Plataforma</h4>
+        <a href="#plataforma" data-i18n="ft_mod1">Insight</a>
+        <a href="#plataforma" data-i18n="ft_mod2">Chat</a>
+        <a href="#plataforma" data-i18n="ft_mod3">Field</a>
+        <a href="#plataforma" data-i18n="ft_agents">Agentes Especialistas</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="ft_empresa">Empresa</h4>
+        <a href="https://www.linedata.com.br" target="_blank" rel="noopener" data-i18n="ft_linedata">Linedata</a>
+        <a href="contato.html" data-i18n="ft_contato">Contato</a>
+      </div>
+      <div class="footer-col">
+        <h4 data-i18n="ft_redes">Redes</h4>
+        <a href="https://www.instagram.com/balance.saneamento/" target="_blank" rel="noopener" class="footer-social-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+            <circle cx="12" cy="12" r="4.5"/>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+          </svg>
+          @balance.saneamento
+        </a>
+        <a href="https://www.linkedin.com/company/balance-ia/" target="_blank" rel="noopener" class="footer-social-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+            <rect x="2" y="9" width="4" height="12"/>
+            <circle cx="4" cy="4" r="2"/>
+          </svg>
+          balance.ia
+        </a>
+        <a href="https://www.linedata.com.br" target="_blank" rel="noopener" class="footer-social-link">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="2" y1="12" x2="22" y2="12"/>
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+          </svg>
+          linedata.com.br
+        </a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p><span data-i18n="ft_copy">&copy; 2026 Balance | Linedata. Todos os direitos reservados.</span></p>
+      <div class="footer-legal">
+        <a href="politica-privacidade.html" data-i18n="ft_priv">Política de Privacidade</a>
+        <a href="lgpd.html" data-i18n="ft_lgpd">LGPD</a>
+        <a href="termos-uso.html" data-i18n="ft_termos">Termos de Uso</a>
+        <a href="politica-cookies.html" data-i18n="ft_cookies">Política de Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ─── Scripts ─── -->
+<script>
+// Nav scroll effect
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// Mobile menu toggle
+const mobileToggle = document.getElementById('mobileToggle');
+const navLinks = document.getElementById('navLinks');
+mobileToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+});
+
+// Close mobile menu on link click
+navLinks.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => navLinks.classList.remove('open'));
+});
+
+// Scroll-triggered fade-up animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+// Smooth scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function (e) {
+    const href = this.getAttribute('href');
+    if (href === '#' || href.length <= 1) return;
+    const target = document.querySelector(href);
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+// ─── Video Slider ───
+let currentSlide = 0;
+const totalSlides = 3;
+const track = document.getElementById('sliderTrack');
+const dots = document.querySelectorAll('.slider-dot');
+const slides = document.querySelectorAll('.slider-slide');
+
+function slideTo(index) {
+  // Pause all videos
+  slides.forEach(s => {
+    const v = s.querySelector('video');
+    if (v) v.pause();
+  });
+  
+  currentSlide = ((index % totalSlides) + totalSlides) % totalSlides;
+  track.style.transform = `translateX(-${currentSlide * 100}%)`;
+  
+  // Update dots
+  dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+  
+  // Play current video
+  const activeVideo = slides[currentSlide].querySelector('video');
+  if (activeVideo) {
+    activeVideo.currentTime = 0;
+    activeVideo.play().catch(() => {});
+  }
+}
+
+function slideMove(dir) {
+  slideTo(currentSlide + dir);
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowLeft') slideMove(-1);
+  if (e.key === 'ArrowRight') slideMove(1);
+});
+
+// Touch/swipe support
+let touchStartX = 0;
+const viewport = document.getElementById('sliderViewport');
+viewport.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+}, { passive: true });
+viewport.addEventListener('touchend', (e) => {
+  const diff = touchStartX - e.changedTouches[0].screenX;
+  if (Math.abs(diff) > 50) {
+    slideMove(diff > 0 ? 1 : -1);
+  }
+}, { passive: true });
+</script>
+
+
+<script>
+var T={
+nav_desafio:{pt:"O Desafio",en:"The Challenge",es:"El Desaf\u00edo"},
+nav_solucao:{pt:"A Solu\u00e7\u00e3o",en:"The Solution",es:"La Soluci\u00f3n"},
+nav_plataforma:{pt:"A Plataforma",en:"The Platform",es:"La Plataforma"},
+nav_implantacao:{pt:"Implanta\u00e7\u00e3o",en:"Implementation",es:"Implementaci\u00f3n"},
+nav_impacto:{pt:"Impacto",en:"Impact",es:"Impacto"},
+nav_cta:{pt:"Fale Conosco",en:"Contact Us",es:"Cont\u00e1ctenos"},
+hero_badge:{pt:"Balance by Linedata",en:"Balance by Linedata",es:"Balance by Linedata"},
+hero_title:{pt:"A uni\u00e3o da <em>intelig\u00eancia de dados</em>, IA e engenharia a servi\u00e7o do saneamento.",en:"The union of <em>data intelligence</em>, AI and engineering at the service of sanitation.",es:"La uni\u00f3n de <em>inteligencia de datos</em>, IA e ingenier\u00eda al servicio del saneamiento."},
+hero_sub:{pt:"Dados operacionais, comerciais e territoriais conectados em uma interface \u00fanica para decis\u00f5es \u00e1geis, eficientes e audit\u00e1veis.",en:"Operational, commercial, and territorial data connected in a single interface for agile, efficient, and auditable decisions.",es:"Datos operacionales, comerciales y territoriales conectados en una interfaz \u00fanica para decisiones \u00e1giles, eficientes y auditables."},
+hero_btn1:{pt:"Agendar demonstra\u00e7\u00e3o",en:"Schedule a demo",es:"Agendar demostraci\u00f3n"},
+hero_btn2:{pt:"Conhe\u00e7a a solu\u00e7\u00e3o",en:"Explore the solution",es:"Conozca la soluci\u00f3n"},
+ch_label:{pt:"O Novo Desafio",en:"The New Challenge",es:"El Nuevo Desaf\u00edo"},
+ch_title:{pt:"O setor j\u00e1 investiu em tecnologia operacional.<br>O desafio agora \u00e9 decis\u00f3rio.",en:"The sector has invested in operational technology.<br>The challenge now is in decision-making.",es:"El sector ya invirti\u00f3 en tecnolog\u00eda operacional.<br>El desaf\u00edo ahora es decisorio."},
+ch_card1_h:{pt:"M\u00faltiplos sistemas",en:"Multiple systems",es:"M\u00faltiples sistemas"},
+ch_card1_p:{pt:"Supervis\u00f3rios, GIS, sistemas comerciais, modelagem hidr\u00e1ulica e BI corporativo \u2014 cada um excelente em seu dom\u00ednio.",en:"SCADA, GIS, commercial systems, hydraulic modeling, and corporate BI \u2014 each excellent in its own domain.",es:"Supervisorios, GIS, sistemas comerciales, modelado hidr\u00e1ulico y BI corporativo \u2014 cada uno excelente en su dominio."},
+ch_card2_h:{pt:"Abund\u00e2ncia de dados",en:"Data abundance",es:"Abundancia de datos"},
+ch_card2_p:{pt:"A companhia n\u00e3o sofre por falta de dados. O volume \u00e9 grande, mas a informa\u00e7\u00e3o que chega ao decisor \u00e9 fragmentada.",en:"The company doesn't lack data. The volume is large, but information reaching decision-makers is fragmented.",es:"La compa\u00f1\u00eda no carece de datos. El volumen es grande, pero la informaci\u00f3n que llega al decisor es fragmentada."},
+ch_card3_h:{pt:"Especialistas dispon\u00edveis",en:"Available specialists",es:"Especialistas disponibles"},
+ch_card3_p:{pt:"Times qualificados em opera\u00e7\u00e3o, comercial e engenharia \u2014 que precisam de integra\u00e7\u00e3o, n\u00e3o de mais ferramentas isoladas.",en:"Qualified teams in operations, commercial, and engineering \u2014 who need integration, not more isolated tools.",es:"Equipos calificados en operaci\u00f3n, comercial e ingenier\u00eda \u2014 que necesitan integraci\u00f3n, no m\u00e1s herramientas aisladas."},
+ch_callout:{pt:"Mas a decis\u00e3o estrat\u00e9gica ainda nasce de informa\u00e7\u00f5es fragmentadas, limitando o impacto das a\u00e7\u00f5es.",en:"But strategic decisions are still born from fragmented information, limiting the impact of actions.",es:"Pero la decisi\u00f3n estrat\u00e9gica a\u00fan nace de informaci\u00f3n fragmentada, limitando el impacto de las acciones."},
+pr_label:{pt:"O Problema",en:"The Problem",es:"El Problema"},
+pr_title:{pt:"A perda mais cara \u00e9 a que n\u00e3o \u00e9 mensurada.",en:"The most expensive loss is the one that goes unmeasured.",es:"La p\u00e9rdida m\u00e1s cara es la que no se mide."},
+pr_cur_h:{pt:"Cen\u00e1rio atual",en:"Current scenario",es:"Escenario actual"},
+pr_cur_1:{pt:"Perdas reais analisadas isoladamente",en:"Real losses analyzed in isolation",es:"P\u00e9rdidas reales analizadas de forma aislada"},
+pr_cur_2:{pt:"Perdas aparentes tratadas apenas comercialmente",en:"Apparent losses treated only commercially",es:"P\u00e9rdidas aparentes tratadas solo comercialmente"},
+pr_cur_3:{pt:"Informa\u00e7\u00f5es fragmentadas entre \u00e1reas",en:"Fragmented information across departments",es:"Informaci\u00f3n fragmentada entre \u00e1reas"},
+pr_cur_4:{pt:"Decis\u00e3o executiva baseada em consolida\u00e7\u00e3o manual",en:"Executive decisions based on manual consolidation",es:"Decisi\u00f3n ejecutiva basada en consolidaci\u00f3n manual"},
+pr_cur_5:{pt:"Volume grande de dados \u2014 mas pouca informa\u00e7\u00e3o acion\u00e1vel",en:"Large data volume \u2014 but little actionable information",es:"Gran volumen de datos \u2014 pero poca informaci\u00f3n accionable"},
+pr_con_h:{pt:"As consequ\u00eancias",en:"The consequences",es:"Las consecuencias"},
+pr_con_1:{pt:"Capital direcionado para interven\u00e7\u00f5es com menor retorno marginal",en:"Capital directed to interventions with lower marginal return",es:"Capital dirigido a intervenciones con menor retorno marginal"},
+pr_con_2:{pt:"Receita potencial permanece n\u00e3o capturada",en:"Potential revenue remains uncaptured",es:"Ingresos potenciales permanecen sin capturar"},
+pr_con_3:{pt:"Decis\u00f5es estrat\u00e9gicas sem base audit\u00e1vel consolidada",en:"Strategic decisions without consolidated auditable basis",es:"Decisiones estrat\u00e9gicas sin base auditable consolidada"},
+dre_label:{pt:"O Gap do Mercado",en:"The Market Gap",es:"La Brecha del Mercado"},
+dre_title:{pt:"O verdadeiro DRE do saneamento",en:"The true P&L of sanitation",es:"El verdadero estado de resultados del saneamiento"},
+dre_sub:{pt:"Esse fluxo representa a cadeia de valor h\u00eddrica. Normalmente, ele \u00e9 analisado em partes \u2014 mas o resultado econ\u00f4mico nasce da integra\u00e7\u00e3o.",en:"This flow represents the water value chain. Normally analyzed in parts \u2014 but economic results come from integration.",es:"Este flujo representa la cadena de valor h\u00eddrica. Normalmente se analiza en partes \u2014 pero el resultado econ\u00f3mico nace de la integraci\u00f3n."},
+dre_b1:{pt:"\u00c1gua<br>Produzida",en:"Water<br>Produced",es:"Agua<br>Producida"},
+dre_b2:{pt:"\u00c1gua<br>Distribu\u00edda",en:"Water<br>Distributed",es:"Agua<br>Distribuida"},
+dre_b3:{pt:"Perdas<br>Reais",en:"Real<br>Losses",es:"P\u00e9rdidas<br>Reales"},
+dre_b4:{pt:"Consumo<br>Medido",en:"Metered<br>Consumption",es:"Consumo<br>Medido"},
+dre_b5:{pt:"Perdas<br>Aparentes",en:"Apparent<br>Losses",es:"P\u00e9rdidas<br>Aparentes"},
+dre_b6:{pt:"Consumo<br>Faturado",en:"Billed<br>Consumption",es:"Consumo<br>Facturado"},
+dre_b7:{pt:"Receita<br>Gerada",en:"Revenue<br>Generated",es:"Ingresos<br>Generados"},
+dre_mkt_h:{pt:"O mercado entrega dados.",en:"The market delivers data.",es:"El mercado entrega datos."},
+dre_mkt_p:{pt:"Mas n\u00e3o entrega a decis\u00e3o.",en:"But it doesn't deliver the decision.",es:"Pero no entrega la decisi\u00f3n."},
+dre_mkt_1:{pt:"Perdas reais e aparentes tratadas separadamente",en:"Real and apparent losses treated separately",es:"P\u00e9rdidas reales y aparentes tratadas por separado"},
+dre_mkt_2:{pt:"Sem correla\u00e7\u00e3o hidr\u00e1ulica + comercial",en:"No hydraulic + commercial correlation",es:"Sin correlaci\u00f3n hidr\u00e1ulica + comercial"},
+dre_mkt_3:{pt:"Prioriza\u00e7\u00e3o sem base financeira integrada",en:"Prioritization without integrated financial basis",es:"Priorizaci\u00f3n sin base financiera integrada"},
+dre_mkt_4:{pt:"Decis\u00e3o sem rastreabilidade",en:"Decisions without traceability",es:"Decisi\u00f3n sin trazabilidad"},
+dre_bal_h:{pt:"O Balance resolve.",en:"Balance delivers.",es:"Balance lo resuelve."},
+dre_bal_p:{pt:"Transforma o balan\u00e7o h\u00eddrico no DRE do saneamento.",en:"Transforms the water balance into the sanitation P&L.",es:"Transforma el balance h\u00eddrico en el estado de resultados del saneamiento."},
+dre_bal_1:{pt:"Linguagem natural sobre intelig\u00eancia j\u00e1 modelada",en:"Natural language over already modeled intelligence",es:"Lenguaje natural sobre inteligencia ya modelada"},
+dre_bal_2:{pt:"Vis\u00e3o executiva integrada para COI e Diretoria",en:"Integrated executive view for COI and Board",es:"Visi\u00f3n ejecutiva integrada para COI y Directorio"},
+dre_bal_3:{pt:"Ranking de criticidade f\u00edsico-financeira",en:"Physical-financial criticality ranking",es:"Ranking de criticidad f\u00edsico-financiera"},
+dre_bal_4:{pt:"Mem\u00f3ria anal\u00edtica audit\u00e1vel",en:"Auditable analytical memory",es:"Memoria anal\u00edtica auditable"},
+sol_label:{pt:"A Solu\u00e7\u00e3o",en:"The Solution",es:"La Soluci\u00f3n"},
+sol_title:{pt:"Balance: camada corporativa de decis\u00e3o",en:"Balance: corporate decision layer",es:"Balance: capa corporativa de decisi\u00f3n"},
+sol_c1_h:{pt:"N\u00e3o substitui sistemas.",en:"It doesn't replace systems.",es:"No sustituye sistemas."},
+sol_c1_p:{pt:"Organiza a intelig\u00eancia acima deles. Integra o que j\u00e1 existe e extrai decis\u00e3o onde antes havia fragmenta\u00e7\u00e3o.",en:"It organizes intelligence above them. Integrates what already exists and extracts decisions where fragmentation used to be.",es:"Organiza la inteligencia por encima de ellos. Integra lo que ya existe y extrae decisiones donde antes hab\u00eda fragmentaci\u00f3n."},
+sol_c2_h:{pt:"N\u00e3o \u00e9 dashboard.",en:"It's not a dashboard.",es:"No es un dashboard."},
+sol_c2_p:{pt:"Dashboards mostram dados. O Balance transforma dados em decis\u00e3o estruturada \u2014 com ranking, prioriza\u00e7\u00e3o e mem\u00f3ria anal\u00edtica.",en:"Dashboards show data. Balance transforms data into structured decisions \u2014 with ranking, prioritization, and analytical memory.",es:"Los dashboards muestran datos. Balance transforma datos en decisi\u00f3n estructurada \u2014 con ranking, priorizaci\u00f3n y memoria anal\u00edtica."},
+sol_feat_h:{pt:"Transformamos a opera\u00e7\u00e3o com:",en:"We transform operations with:",es:"Transformamos la operacion con:"},
+sol_f1:{pt:"Conex\u00e3o entre perdas reais e aparentes",en:"Connection between real and apparent losses",es:"Conexion entre pierdidas reales y aparentes"},
+sol_f2:{pt:"Correla\u00e7\u00e3o entre opera\u00e7\u00e3o e comercial",en:"Correlation between operations and commercial",es:"Correlaci\u00f3n entre operacion y comercial"},
+sol_f3:{pt:"Tradu\u00e7\u00e3o de indicador t\u00e9cnico em impacto financeiro",en:"Translation of technical indicators into financial impact",es:"Traduccion de indicadores técnicos en impacto financiero"},
+sol_f4:{pt:"Prioriza\u00e7\u00e3o estruturada por criticidade e retorno",en:"Structured prioritization by criticality and return",es:"Priorizacion estructurada por criticidad y retorno"},
+sol_f5:{pt:"Base audit\u00e1vel para conformidade regulat\u00f3ria e jur\u00eddica",en:"Auditable basis for regulatory and legal compliance",es:"Base auditable para conformidad regulatoria y jur\u00eddica"},
+sol_f6:{pt:"Integra\u00e7\u00e3o nativa sobre sistemas existentes sem substitui\u00e7\u00e3o",en:"Native integration over existing systems without replacement",es:"Integracion nativa sobre sistemas existentes sin sustitucion"},
+sol_highlight:{pt:"O Balance transforma o balan\u00e7o h\u00eddrico no DRE do saneamento.",en:"Balance transforms the water balance into the sanitation P&L.",es:"Balance transforma el balance hídrico en el estado de resultados del saneamiento."},
+diff_label:{pt:"Diferenciais",en:"Differentials",es:"Diferenciales"},
+diff_title:{pt:"Intelig\u00eancia especialista estruturada",en:"Structured specialist intelligence",es:"Inteligencia especialista estructurada"},
+diff_sub:{pt:"N\u00e3o \u00e9 uma ferramenta gen\u00e9rica. S\u00e3o agentes desenvolvidos por engenheiros especializados em saneamento, com d\u00e9cadas de experi\u00eancia pr\u00e1tica no setor.",en:"It's not a generic tool. These are agents developed by engineers specialized in sanitation, with decades of practical experience in the sector.",es:"No es una herramienta gen\u00e9rica. Son agentes desarrollados por ingenieros especializados en saneamiento, con d\u00e9cadas de experiencia pr\u00e1ctica en el sector."},
+diff_c1_h:{pt:"Camada corporativa",en:"Corporate layer",es:"Capa corporativa"},
+diff_c1_p:{pt:"Intelig\u00eancia aplicada ao saneamento. Constru\u00edda para integrar a cadeia decis\u00f3ria da companhia.",en:"Intelligence applied to sanitation. Built to integrate the company's decision chain.",es:"Inteligencia aplicada al saneamiento. Construida para integrar la cadena decisoria de la compa\u00f1\u00eda."},
+diff_c2_h:{pt:"Constru\u00edda para perdas",en:"Built for losses",es:"Construida para p\u00e9rdidas"},
+diff_c2_p:{pt:"Especificamente projetada para perdas reais e aparentes no setor de saneamento, com profundidade t\u00e9cnica e vis\u00e3o financeira.",en:"Specifically designed for real and apparent losses in the sanitation sector, with technical depth and financial vision.",es:"Espec\u00edficamente dise\u00f1ada para p\u00e9rdidas reales y aparentes en el sector de saneamiento, con profundidad t\u00e9cnica y visi\u00f3n financiera."},
+diff_c3_h:{pt:"Metodologia IWA/SINISA",en:"IWA/SINISA Methodology",es:"Metodolog\u00eda IWA/SINISA"},
+diff_c3_p:{pt:"Baseada nas principais refer\u00eancias t\u00e9cnicas do setor, garantindo ader\u00eancia metodol\u00f3gica e comparabilidade institucional.",en:"Based on the sector's main technical references, ensuring methodological adherence and institutional comparability.",es:"Basada en las principales referencias t\u00e9cnicas del sector, garantizando adherencia metodol\u00f3gica y comparabilidad institucional."},
+diff_c4_h:{pt:"Integra\u00e7\u00e3o nativa",en:"Native integration",es:"Integraci\u00f3n nativa"},
+diff_c4_p:{pt:"Integra\u00e7\u00e3o nativa com Data Lakes, com sistema GIS e Supervis\u00f3rio. Sem duplica\u00e7\u00e3o de base e sem deslocamento de dados.",en:"Native integration with Data Lakes, GIS systems, and SCADA. No data duplication and no data displacement.",es:"Integraci\u00f3n nativa con Data Lakes, sistema GIS y Supervisorio. Sin duplicaci\u00f3n de base y sin desplazamiento de datos."},
+diff_footer:{pt:"Nosso diferencial: d\u00e9cadas de experi\u00eancia pr\u00e1tica no setor de saneamento.",en:"Our differentiator: decades of practical experience in the sanitation sector.",es:"Nuestro diferencial: d\u00e9cadas de experiencia pr\u00e1ctica en el sector de saneamiento."},
+prod_label:{pt:"A Plataforma",en:"The Platform",es:"La Plataforma"},
+prod_title:{pt:"Plataforma e Agentes Especialistas",en:"Platform &amp; Specialist Agents",es:"Plataforma y Agentes Especialistas"},
+prod_sub:{pt:"M\u00f3dulos integrados que entregam intelig\u00eancia anal\u00edtica, conversacional e territorial em uma experi\u00eancia unificada.",en:"Integrated modules delivering analytical, conversational, and territorial intelligence in a unified experience.",es:"M\u00f3dulos integrados que entregan inteligencia anal\u00edtica, conversacional y territorial en una experiencia unificada."},
+mod1_tag:{pt:"Intelig\u00eancia Estruturada para Decis\u00e3o Executiva",en:"Structured Intelligence for Executive Decisions",es:"Inteligencia Estructurada para Decisi\u00f3n Ejecutiva"},
+mod1_1:{pt:"Consolida perdas reais e aparentes",en:"Consolidates real and apparent losses",es:"Consolida p\u00e9rdidas reales y aparentes"},
+mod1_2:{pt:"Gera ranking f\u00edsico-financeiro",en:"Generates physical-financial ranking",es:"Genera ranking f\u00edsico-financiero"},
+mod1_3:{pt:"Identifica padr\u00f5es e anomalias",en:"Identifies patterns and anomalies",es:"Identifica patrones y anomal\u00edas"},
+mod1_4:{pt:"Sintetiza insights acion\u00e1veis",en:"Synthesizes actionable insights",es:"Sintetiza insights accionables"},
+mod2_tag:{pt:"Intera\u00e7\u00e3o Natural com Governan\u00e7a e Rastreabilidade",en:"Natural Interaction with Governance &amp; Traceability",es:"Interacci\u00f3n Natural con Gobernanza y Trazabilidad"},
+mod2_1:{pt:"Linguagem natural via plataforma ou WhatsApp",en:"Natural language via platform or WhatsApp",es:"Lenguaje natural v\u00eda plataforma o WhatsApp"},
+mod2_2:{pt:"Convers\u00e3o autom\u00e1tica para SQL",en:"Automatic SQL conversion",es:"Conversi\u00f3n autom\u00e1tica a SQL"},
+mod2_3:{pt:"Rastreabilidade completa de consultas",en:"Full query traceability",es:"Trazabilidad completa de consultas"},
+mod2_4:{pt:"Governan\u00e7a sobre cada intera\u00e7\u00e3o",en:"Governance over every interaction",es:"Gobernanza sobre cada interacci\u00f3n"},
+mod3_tag:{pt:"Intelig\u00eancia Territorial Integrada",en:"Integrated Territorial Intelligence",es:"Inteligencia Territorial Integrada"},
+mod3_1:{pt:"Linguagem espacial de criticidade",en:"Spatial criticality language",es:"Lenguaje espacial de criticidad"},
+mod3_2:{pt:"Cruzamento t\u00e9cnico + comercial geolocalizado",en:"Geolocated technical + commercial cross-referencing",es:"Cruce t\u00e9cnico + comercial geolocalizado"},
+mod3_3:{pt:"Narrativa anal\u00edtica contextualizada",en:"Contextualized analytical narrative",es:"Narrativa anal\u00edtica contextualizada"},
+mod3_4:{pt:"Decis\u00e3o com dimens\u00e3o geogr\u00e1fica",en:"Decision-making with geographic dimension",es:"Decisi\u00f3n con dimensi\u00f3n geogr\u00e1fica"},
+agents_title:{pt:"Agentes Especialistas",en:"Specialist Agents",es:"Agentes Especialistas"},
+ag1_n:{pt:"Perdas Reais / Aparentes",en:"Real / Apparent Losses",es:"P\u00e9rdidas Reales / Aparentes"},
+ag1_d:{pt:"Integra dados operacionais e comerciais para identificar perdas f\u00edsicas e inconsist\u00eancias de medi\u00e7\u00e3o, gerando ranking de criticidade.",en:"Integrates operational and commercial data to identify physical losses and metering inconsistencies, generating a criticality ranking.",es:"Integra datos operacionales y comerciales para identificar p\u00e9rdidas f\u00edsicas e inconsistencias de medici\u00f3n, generando ranking de criticidad."},
+ag1_v:{pt:"Direciona a\u00e7\u00f5es para os pontos com maior impacto f\u00edsico-financeiro.",en:"Directs actions to the points with the greatest physical-financial impact.",es:"Direcciona acciones a los puntos con mayor impacto f\u00edsico-financiero."},
+ag2_n:{pt:"Operacional \u00c1gua",en:"Water Operations",es:"Operacional Agua"},
+ag2_d:{pt:"Monitora padr\u00f5es operacionais e identifica anomalias hidr\u00e1ulicas, falhas potenciais e oportunidades de otimiza\u00e7\u00e3o na rede.",en:"Monitors operational patterns and identifies hydraulic anomalies, potential failures, and optimization opportunities.",es:"Monitorea patrones operacionales e identifica anomal\u00edas hidr\u00e1ulicas, fallas potenciales y oportunidades de optimizaci\u00f3n."},
+ag2_v:{pt:"Reduz riscos operacionais e melhora a manuten\u00e7\u00e3o preventiva.",en:"Reduces operational risks and improves preventive maintenance.",es:"Reduce riesgos operacionales y mejora el mantenimiento preventivo."},
+ag3_n:{pt:"Operacional Esgoto",en:"Wastewater Operations",es:"Operacional Alcantarillado"},
+ag3_d:{pt:"Integra dados operacionais, rede de esgotamento e an\u00e1lise clim\u00e1tica para identificar riscos de extravasamento e sobrecarga.",en:"Integrates operational data, sewer network, and climate analysis to identify overflow and overload risks.",es:"Integra datos operacionales, red de alcantarillado y an\u00e1lisis clim\u00e1tico para identificar riesgos de desbordamiento y sobrecarga."},
+ag3_v:{pt:"Antecipa riscos operacionais e ambientais com prioriza\u00e7\u00e3o inteligente.",en:"Anticipates operational and environmental risks with intelligent prioritization.",es:"Anticipa riesgos operacionales y ambientales con priorizaci\u00f3n inteligente."},
+ag4_n:{pt:"Efici\u00eancia Comercial",en:"Commercial Efficiency",es:"Eficiencia Comercial"},
+ag4_d:{pt:"Analisa faturamento, medi\u00e7\u00e3o e cadastros para identificar medidores ineficientes, inconsist\u00eancias e oportunidades de otimiza\u00e7\u00e3o.",en:"Analyzes billing, metering, and records to identify inefficient meters, inconsistencies, and optimization opportunities.",es:"Analiza facturaci\u00f3n, medici\u00f3n y registros para identificar medidores ineficientes, inconsistencias y oportunidades."},
+ag4_v:{pt:"Aumenta captura de receita com prioriza\u00e7\u00e3o orientada por dados.",en:"Increases revenue capture with data-driven prioritization.",es:"Aumenta captura de ingresos con priorizaci\u00f3n orientada por datos."},
+ag5_n:{pt:"Regulat\u00f3rio",en:"Regulatory",es:"Regulatorio"},
+ag5_d:{pt:"Monitora indicadores regulat\u00f3rios, simula cen\u00e1rios e gera relat\u00f3rios estruturados para conformidade e gest\u00e3o regulat\u00f3ria.",en:"Monitors regulatory indicators, simulates scenarios, and generates structured reports for compliance.",es:"Monitorea indicadores regulatorios, simula escenarios y genera reportes estructurados para conformidad."},
+ag5_v:{pt:"Reduz riscos de n\u00e3o conformidade e melhora a governan\u00e7a.",en:"Reduces non-compliance risks and improves governance.",es:"Reduce riesgos de no conformidad y mejora la gobernanza."},
+ag6_n:{pt:"Engenharia e Projetos",en:"Engineering &amp; Projects",es:"Ingenier\u00eda y Proyectos"},
+ag6_d:{pt:"Correlaciona dados operacionais, comerciais e de ativos para priorizar obras com maior retorno real.",en:"Correlates operational, commercial, and asset data to prioritize projects with the highest real return.",es:"Correlaciona datos operacionales, comerciales y de activos para priorizar obras con mayor retorno real."},
+ag6_v:{pt:"Melhora aloca\u00e7\u00e3o de CAPEX e retorno em infraestrutura.",en:"Improves CAPEX allocation and infrastructure return.",es:"Mejora asignaci\u00f3n de CAPEX y retorno en infraestructura."},
+ag7_n:{pt:"Efici\u00eancia Energ\u00e9tica",en:"Energy Efficiency",es:"Eficiencia Energ\u00e9tica"},
+ag7_d:{pt:"Analisa padr\u00f5es de consumo energ\u00e9tico de esta\u00e7\u00f5es e bombeamento, identificando oportunidades de otimiza\u00e7\u00e3o.",en:"Analyzes energy consumption patterns of stations and pumping, identifying optimization opportunities.",es:"Analiza patrones de consumo energ\u00e9tico de estaciones y bombeo, identificando oportunidades de optimizaci\u00f3n."},
+ag7_v:{pt:"Reduz custos operacionais e melhora efici\u00eancia energ\u00e9tica.",en:"Reduces operational costs and improves energy efficiency.",es:"Reduce costos operacionales y mejora eficiencia energ\u00e9tica."},
+exp_label:{pt:"A Experi\u00eancia",en:"The Experience",es:"La Experiencia"},
+exp_title:{pt:"A intelig\u00eancia do saneamento,<br>com a simplicidade de uma conversa",en:"Sanitation intelligence<br>with the simplicity of a conversation",es:"La inteligencia del saneamiento,<br>con la simplicidad de una conversaci\u00f3n"},
+exp_desc:{pt:"Por tr\u00e1s da experi\u00eancia, o Balance conecta dados operacionais, comerciais, territoriais e hist\u00f3ricos em uma camada \u00fanica de intelig\u00eancia especialista em saneamento. Na ponta, a intera\u00e7\u00e3o \u00e9 simples: perguntar, entender, comparar, priorizar e decidir.",en:"Behind the experience, Balance connects operational, commercial, territorial, and historical data into a single specialist intelligence layer in sanitation. At the front end, the interaction is simple: ask, understand, compare, prioritize, and decide.",es:"Detr\u00e1s de la experiencia, Balance conecta datos operacionales, comerciales, territoriales e hist\u00f3ricos en una capa \u00fanica de inteligencia especialista en saneamiento. En la punta, la interacci\u00f3n es simple: preguntar, entender, comparar, priorizar y decidir."},
+exp_s1_h:{pt:"Insight \u2014 Indicadores Acion\u00e1veis",en:"Insight \u2014 Actionable Indicators",es:"Insight \u2014 Indicadores Accionables"},
+exp_s1_p:{pt:"Intelig\u00eancia anal\u00edtica estruturada para decis\u00e3o executiva",en:"Structured analytical intelligence for executive decisions",es:"Inteligencia anal\u00edtica estructurada para decisi\u00f3n ejecutiva"},
+exp_s2_h:{pt:"Chat \u2014 Dados Conversacionais",en:"Chat \u2014 Conversational Data",es:"Chat \u2014 Datos Conversacionales"},
+exp_s2_p:{pt:"Intera\u00e7\u00e3o em linguagem natural com governan\u00e7a e rastreabilidade",en:"Natural language interaction with governance and traceability",es:"Interacci\u00f3n en lenguaje natural con gobernanza y trazabilidad"},
+exp_s3_h:{pt:"Field \u2014 Mapas Generativos",en:"Field \u2014 Generative Maps",es:"Field \u2014 Mapas Generativos"},
+exp_s3_p:{pt:"Intelig\u00eancia geoespacial e territorial integrada",en:"Integrated geospatial and territorial intelligence",es:"Inteligencia geoespacial y territorial integrada"},
+exp_bottom:{pt:"Tecnologia robusta. Experi\u00eancia sem atrito.",en:"Robust technology. Frictionless experience.",es:"Tecnolog\u00eda robusta. Experiencia sin fricci\u00f3n."},
+exp_bottom2:{pt:"Impacto no neg\u00f3cio.",en:"Business impact.",es:"Impacto en el negocio."},
+arch_label:{pt:"Arquitetura",en:"Architecture",es:"Arquitectura"},
+arch_title:{pt:"Camada de decis\u00e3o integrada",en:"Integrated decision layer",es:"Capa de decisi\u00f3n integrada"},
+arch_sub:{pt:"O Balance se posiciona acima dos sistemas existentes, integrando dados sem substituir plataformas.",en:"Balance positions itself above existing systems, integrating data without replacing platforms.",es:"Balance se posiciona por encima de los sistemas existentes, integrando datos sin reemplazar plataformas."},
+arch_top_h:{pt:"Diretoria / COI / CCO / Gest\u00e3o Estrat\u00e9gica",en:"Board / COI / CCO / Strategic Management",es:"Directorio / COI / CCO / Gesti\u00f3n Estrat\u00e9gica"},
+arch_top_p:{pt:"Decis\u00e3o integrada com impacto financeiro claro",en:"Integrated decision-making with clear financial impact",es:"Decisi\u00f3n integrada con impacto financiero claro"},
+arch_bf1:{pt:"Correla\u00e7\u00e3o hidr\u00e1ulica + comercial",en:"Hydraulic + commercial correlation",es:"Correlaci\u00f3n hidr\u00e1ulica + comercial"},
+arch_bf2:{pt:"Prioriza\u00e7\u00e3o f\u00edsico-financeira",en:"Physical-financial prioritization",es:"Priorizaci\u00f3n f\u00edsico-financiera"},
+arch_bf3:{pt:"Intelig\u00eancia audit\u00e1vel",en:"Auditable intelligence",es:"Inteligencia auditable"},
+arch_bf4:{pt:"Linguagem natural",en:"Natural language",es:"Lenguaje natural"},
+arch_p1_h:{pt:"Opera\u00e7\u00e3o",en:"Operations",es:"Operaci\u00f3n"},
+arch_p1_l:{pt:"Tempo real",en:"Real-time",es:"Tiempo real"},
+arch_p2_h:{pt:"Eng. &amp; Ativos",en:"Eng. &amp; Assets",es:"Ing. &amp; Activos"},
+arch_p2_l:{pt:"Estrutura territorial",en:"Territorial structure",es:"Estructura territorial"},
+arch_p3_h:{pt:"Comercial",en:"Commercial",es:"Comercial"},
+arch_p3_l:{pt:"Gest\u00e3o de receita",en:"Revenue management",es:"Gesti\u00f3n de ingresos"},
+arch_p4_h:{pt:"Dados",en:"Data",es:"Datos"},
+arch_p4_i3:{pt:"Planilhas, PDF, Imagens, Vídeos",en:"Spreadsheets, PDF, Images, Videos",es:"Hojas de cálculo, PDF, Imágenes, Videos"},
+arch_p4_i4:{pt:"Dados Geográficos",en:"Geographic Data",es:"Datos Geográficos"},
+arch_p4_i5:{pt:"Metadados",en:"Metadata",es:"Metadatos"},
+arch_p4_l:{pt:"Governança",en:"Governance",es:"Gobernanza"},
+impl_label:{pt:"Implanta\u00e7\u00e3o",en:"Implementation",es:"Implementaci\u00f3n"},
+impl_title:{pt:"Implanta\u00e7\u00e3o sem riscos",en:"Risk-free implementation",es:"Implementaci\u00f3n sin riesgos"},
+impl_sub:{pt:"Ativa\u00e7\u00e3o de intelig\u00eancia sobre dados j\u00e1 existentes. Sem transforma\u00e7\u00e3o estrutural onerosa.",en:"Activating intelligence on existing data. No costly structural transformation.",es:"Activaci\u00f3n de inteligencia sobre datos ya existentes. Sin transformaci\u00f3n estructural costosa."},
+impl_c1_h:{pt:"Entregamos",en:"We deliver",es:"Entregamos"},
+impl_c1_1:{pt:"Consolida\u00e7\u00e3o integrada de perdas reais e aparentes",en:"Integrated consolidation of real and apparent losses",es:"Consolidaci\u00f3n integrada de p\u00e9rdidas reales y aparentes"},
+impl_c1_2:{pt:"Ranking f\u00edsico-financeiro corporativo \u00fanico",en:"Unified corporate physical-financial ranking",es:"Ranking f\u00edsico-financiero corporativo \u00fanico"},
+impl_c1_3:{pt:"Painel executivo consolidado",en:"Consolidated executive dashboard",es:"Panel ejecutivo consolidado"},
+impl_c1_4:{pt:"Base audit\u00e1vel estruturada",en:"Structured auditable basis",es:"Base auditable estructurada"},
+impl_c2_h:{pt:"Baixo risco, alta ader\u00eancia",en:"Low risk, high adherence",es:"Bajo riesgo, alta adherencia"},
+impl_c2_1:{pt:"Dentro do Data Lake corporativo",en:"Within corporate Data Lake",es:"Dentro del Data Lake corporativo"},
+impl_c2_2:{pt:"Sem duplica\u00e7\u00e3o de base",en:"No data duplication",es:"Sin duplicaci\u00f3n de base"},
+impl_c2_3:{pt:"Sem substitui\u00e7\u00e3o de sistemas",en:"No system replacement",es:"Sin sustituci\u00f3n de sistemas"},
+impl_c2_4:{pt:"Sem deslocamento de dados",en:"No data displacement",es:"Sin desplazamiento de datos"},
+impl_c2_5:{pt:"Preserva\u00e7\u00e3o total dos investimentos",en:"Full preservation of investments",es:"Preservaci\u00f3n total de las inversiones"},
+impl_c3_h:{pt:"Modelo operacional",en:"Operating model",es:"Modelo operacional"},
+impl_c3_1:{pt:"Onboarding assistido por especialistas",en:"Specialist-assisted onboarding",es:"Onboarding asistido por especialistas"},
+impl_c3_2:{pt:"Configura\u00e7\u00e3o sobre infraestrutura existente",en:"Configuration on existing infrastructure",es:"Configuraci\u00f3n sobre infraestructura existente"},
+impl_c3_3:{pt:"Governan\u00e7a integrada desde o primeiro dia",en:"Integrated governance from the very first day",es:"Gobernanza integrada desde el primer d\u00eda"},
+impl_c3_4:{pt:"Suporte cont\u00ednuo e evolu\u00e7\u00e3o da plataforma",en:"Continuous support and platform evolution",es:"Soporte continuo y evoluci\u00f3n de la plataforma"},
+vis_label:{pt:"Vis\u00e3o Estrat\u00e9gica",en:"Strategic Vision",es:"Visi\u00f3n Estrat\u00e9gica"},
+vis_title:{pt:"Decidir melhor \u00e9 vantagem competitiva",en:"Better decisions are a competitive advantage",es:"Decidir mejor es ventaja competitiva"},
+vis_sub:{pt:"O setor caminha para um cen\u00e1rio que exige decis\u00f5es mais r\u00e1pidas, integradas e rastre\u00e1veis.",en:"The sector heads toward a scenario demanding faster, integrated, and traceable decisions.",es:"El sector se dirige hacia un escenario que exige decisiones m\u00e1s r\u00e1pidas, integradas y trazables."},
+vis_1:{pt:"Press\u00e3o regulat\u00f3ria crescente",en:"Increasing regulatory pressure",es:"Presi\u00f3n regulatoria creciente"},
+vis_2:{pt:"Redu\u00e7\u00e3o progressiva de especialistas",en:"Progressive reduction of specialists",es:"Reducci\u00f3n progresiva de especialistas"},
+vis_3:{pt:"Necessidade de previsibilidade financeira",en:"Need for financial predictability",es:"Necesidad de previsibilidad financiera"},
+vis_4:{pt:"Efici\u00eancia como diferencial competitivo",en:"Efficiency as a competitive differentiator",es:"Eficiencia como diferencial competitivo"},
+vis_callout:{pt:"O saneamento entrou em uma nova fase. Navegar nela exige estrat\u00e9gia integrada.",en:"Sanitation has entered a new phase. Navigating it requires integrated strategy.",es:"El saneamiento entr\u00f3 en una nueva fase. Navegar en ella exige estrategia integrada."},
+imp_label:{pt:"Impacto Financeiro",en:"Financial Impact",es:"Impacto Financiero"},
+imp_title:{pt:"Melhore sua decis\u00e3o com aloca\u00e7\u00e3o eficiente.",en:"Improve your decision-making with efficient allocation.",es:"Mejore su decisi\u00f3n con asignaci\u00f3n eficiente."},
+imp_c1_h:{pt:"Prioriza\u00e7\u00e3o num oceano de vari\u00e1veis",en:"Prioritization in an ocean of variables",es:"Priorizaci\u00f3n en un oc\u00e9ano de variables"},
+imp_c1_1:{pt:"Setores com maior impacto f\u00edsico-financeiro combinado",en:"Sectors with the highest combined physical-financial impact",es:"Sectores con mayor impacto f\u00edsico-financiero combinado"},
+imp_c1_2:{pt:"Interven\u00e7\u00f5es com maior retorno marginal estimado",en:"Interventions with the highest estimated marginal return",es:"Intervenciones con mayor retorno marginal estimado"},
+imp_c1_3:{pt:"A\u00e7\u00f5es com maior probabilidade de recupera\u00e7\u00e3o",en:"Actions with the highest recovery probability",es:"Acciones con mayor probabilidad de recuperaci\u00f3n"},
+imp_c2_h:{pt:"O foco",en:"The focus",es:"El foco"},
+imp_c2_1:{pt:"Reduz subaloca\u00e7\u00e3o de CAPEX",en:"Reduces CAPEX sub-allocation",es:"Reduce subasignaci\u00f3n de CAPEX"},
+imp_c2_2:{pt:"Acelera captura de receita potencial",en:"Accelerates potential revenue capture",es:"Acelera captura de ingresos potenciales"},
+imp_c2_3:{pt:"Reduz esfor\u00e7o gerencial improdutivo",en:"Reduces unproductive management effort",es:"Reduce esfuerzo gerencial improductivo"},
+imp_c2_4:{pt:"Aumenta previsibilidade de retorno",en:"Increases return predictability",es:"Aumenta previsibilidad de retorno"},
+imp_callout:{pt:"Sem transforma\u00e7\u00e3o estrutural onerosa. Ativa\u00e7\u00e3o de intelig\u00eancia sobre dados j\u00e1 existentes.",en:"No costly structural transformation. Activating intelligence on existing data.",es:"Sin transformaci\u00f3n estructural costosa. Activaci\u00f3n de inteligencia sobre datos ya existentes."},
+sum_label:{pt:"Sum\u00e1rio Estrat\u00e9gico",en:"Strategic Summary",es:"Resumen Estrat\u00e9gico"},
+sum_title:{pt:"A transforma\u00e7\u00e3o em perspectiva",en:"The transformation in perspective",es:"La transformaci\u00f3n en perspectiva"},
+sum_c1_h:{pt:"Hoje",en:"Today",es:"Hoy"},
+sum_c1_1:{pt:"Dom\u00ednio tecnol\u00f3gico robusto",en:"Robust technological domain",es:"Dominio tecnol\u00f3gico robusto"},
+sum_c1_2:{pt:"Dados distribu\u00eddos entre sistemas",en:"Data distributed across systems",es:"Datos distribuidos entre sistemas"},
+sum_c1_3:{pt:"Prioriza\u00e7\u00e3o fragmentada",en:"Fragmented prioritization",es:"Priorizaci\u00f3n fragmentada"},
+sum_c1_4:{pt:"Consolida\u00e7\u00e3o manual de informa\u00e7\u00e3o",en:"Manual information consolidation",es:"Consolidaci\u00f3n manual de informaci\u00f3n"},
+sum_c2_h:{pt:"Com o Balance",en:"With Balance",es:"Con Balance"},
+sum_c2_1:{pt:"Correla\u00e7\u00e3o hidr\u00e1ulica + comercial",en:"Hydraulic + commercial correlation",es:"Correlaci\u00f3n hidr\u00e1ulica + comercial"},
+sum_c2_2:{pt:"Prioriza\u00e7\u00e3o estruturada por criticidade",en:"Structured prioritization by criticality",es:"Priorizaci\u00f3n estructurada por criticidad"},
+sum_c2_3:{pt:"Base audit\u00e1vel de decis\u00e3o",en:"Auditable decision basis",es:"Base auditable de decisi\u00f3n"},
+sum_c2_4:{pt:"Linguagem natural sobre dados modelados",en:"Natural language over modeled data",es:"Lenguaje natural sobre datos modelados"},
+sum_c3_h:{pt:"Impacto",en:"Impact",es:"Impacto"},
+sum_c3_1:{pt:"Melhor aloca\u00e7\u00e3o de capital",en:"Better capital allocation",es:"Mejor asignaci\u00f3n de capital"},
+sum_c3_2:{pt:"Maior previsibilidade financeira",en:"Greater financial predictability",es:"Mayor previsibilidad financiera"},
+sum_c3_3:{pt:"Acelera\u00e7\u00e3o de otimiza\u00e7\u00e3o operacional",en:"Operational optimization acceleration",es:"Aceleraci\u00f3n de optimizaci\u00f3n operacional"},
+sum_c3_4:{pt:"Governan\u00e7a fortalecida",en:"Strengthened governance",es:"Gobernanza fortalecida"},
+sum_bot_h:{pt:"O Balance n\u00e3o \u00e9 uma ferramenta adicional.",en:"Balance is not an additional tool.",es:"Balance no es una herramienta adicional."},
+sum_bot_p:{pt:"\u00c9 uma camada que organiza a intelig\u00eancia j\u00e1 existente. Intelig\u00eancia de dados especialista, modelada por d\u00e9cadas no saneamento, sobre dados governados e sistemas consolidados.",en:"It's a layer that organizes existing intelligence. Specialist data intelligence, modeled over decades in sanitation, on governed data and consolidated systems.",es:"Es una capa que organiza la inteligencia ya existente. Inteligencia de datos especialista, modelada por d\u00e9cadas en saneamiento, sobre datos gobernados y sistemas consolidados."},
+cta_title:{pt:"Pronto para decidir melhor?",en:"Ready to decide better?",es:"\u00bfListo para decidir mejor?"},
+cta_desc:{pt:"Agende uma demonstra\u00e7\u00e3o e conhe\u00e7a como o Balance pode transformar a tomada de decis\u00e3o na sua companhia.",en:"Schedule a demo and discover how Balance can transform decision-making in your company.",es:"Agende una demostraci\u00f3n y conozca c\u00f3mo Balance puede transformar la toma de decisiones en su compa\u00f1\u00eda."},
+cta_btn:{pt:"Fale com nosso time",en:"Talk to our team",es:"Hable con nuestro equipo"},
+ft_desc:{pt:"A camada corporativa que une engenharia, intelig\u00eancia de dados e IA para o saneamento.",en:"The corporate layer that unites engineering, data intelligence, and AI for sanitation.",es:"La capa corporativa que une ingenier\u00eda, inteligencia de datos e IA para el saneamiento."},
+ft_plataforma:{pt:"Plataforma",en:"Platform",es:"Plataforma"},
+ft_empresa:{pt:"Empresa",en:"Company",es:"Empresa"},
+ft_contato:{pt:"Contato",en:"Contact",es:"Contacto"},
+ft_redes:{pt:"Redes",en:"Social",es:"Redes"},
+ft_copy:{pt:"&copy; 2026 Balance | Linedata. Todos os direitos reservados.",en:"&copy; 2026 Balance | Linedata. All rights reserved.",es:"&copy; 2026 Balance | Linedata. Todos los derechos reservados."},
+ft_priv:{pt:"Pol\u00edtica de Privacidade",en:"Privacy Policy",es:"Pol\u00edtica de Privacidad"},
+ft_termos:{pt:"Termos de Uso",en:"Terms of Use",es:"T\u00e9rminos de Uso"},
+ft_lgpd:{pt:"LGPD",en:"LGPD",es:"LGPD"},
+ft_cookies:{pt:"Pol\u00edtica de Cookies",en:"Cookie Policy",es:"Pol\u00edtica de Cookies"},
+mod1_name:{pt:"Insight",en:"Insight",es:"Insight"},
+mod2_name:{pt:"Chat",en:"Chat",es:"Chat"},
+mod3_name:{pt:"Field",en:"Field",es:"Field"},
+ag1_num:{pt:"AGENTE 01",en:"AGENT 01",es:"AGENTE 01"},
+ag2_num:{pt:"AGENTE 02",en:"AGENT 02",es:"AGENTE 02"},
+ag3_num:{pt:"AGENTE 03",en:"AGENT 03",es:"AGENTE 03"},
+ag4_num:{pt:"AGENTE 04",en:"AGENT 04",es:"AGENTE 04"},
+ag5_num:{pt:"AGENTE 05",en:"AGENT 05",es:"AGENTE 05"},
+ag6_num:{pt:"AGENTE 06",en:"AGENT 06",es:"AGENTE 06"},
+ag7_num:{pt:"AGENTE 07",en:"AGENT 07",es:"AGENTE 07"},
+agents_sub:{pt:"Cada agente foi desenvolvido por engenheiros especializados em saneamento e operam sobre os dados da sua companhia.",en:"Each agent was developed by engineers specialized in sanitation and operates on your company\u2019s data.",es:"Cada agente fue desarrollado por ingenieros especializados en saneamiento y opera sobre los datos de su compa\u00f1\u00eda."},
+arch_p1_i1:{pt:"Supervis\u00f3rio/COI",en:"SCADA/COI",es:"Supervisorio/COI"},
+arch_p1_i2:{pt:"Telemetria",en:"Telemetry",es:"Telemetr\u00eda"},
+arch_p1_i3:{pt:"Sensoriamento",en:"Sensing",es:"Sensores"},
+arch_p2_i2:{pt:"Cadastro t\u00e9cnico",en:"Technical registry",es:"Catastro t\u00e9cnico"},
+arch_p2_i3:{pt:"Modelagem hidr\u00e1ulica",en:"Hydraulic modeling",es:"Modelado hidr\u00e1ulico"},
+arch_p3_i1:{pt:"Sistema comercial",en:"Commercial system",es:"Sistema comercial"},
+arch_p3_i2:{pt:"Micromedição",en:"Micro-metering",es:"Micromedición"},
+arch_p3_i3:{pt:"Faturamento",en:"Billing",es:"Facturaci\u00f3n"},
+ft_mod1:{pt:"Insight",en:"Insight",es:"Insight"},
+ft_mod2:{pt:"Chat",en:"Chat",es:"Chat"},
+ft_mod3:{pt:"Field",en:"Field",es:"Field"},
+ft_agents:{pt:"Agentes Especialistas",en:"Specialist Agents",es:"Agentes Especialistas"},
+ft_linedata:{pt:"Linedata",en:"Linedata",es:"Linedata"}
+};
+function setLang(lang){
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    var k=el.getAttribute('data-i18n');
+    if(T[k]&&T[k][lang])el.innerHTML=T[k][lang];
+  });
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.classList.toggle('active',b.dataset.lang===lang);
+  });
+  document.documentElement.lang=lang==='pt'?'pt-BR':lang;
+  try{localStorage.setItem('balance_lang',lang);}catch(e){}
+}
+document.addEventListener('DOMContentLoaded',function(){
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    b.addEventListener('click',function(){setLang(b.dataset.lang);});
+  });
+  var lang='pt';
+  try{lang=localStorage.getItem('balance_lang')||'pt';}catch(e){}
+  if(lang!=='pt')setLang(lang);
+});
+</script>
+</body>
+</html>
